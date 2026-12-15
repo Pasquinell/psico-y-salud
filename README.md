@@ -6,6 +6,8 @@ Material de estudio del curso **Psicología y Salud** (Ciclo de Formación Integ
 
 Recorre la bibliografía básica de las diez unidades del programa, texto por texto: contexto y problema de cada texto, una primera lectura, diagramas que se arman con el scroll, recuadros de caso, anticipación y recontextualización, trampas de examen, tres preguntas de desarrollo con respuesta modelo y veinte verdadero o falso con justificación por texto.
 
+Al final hay un **estudio rápido desde las clases**: las diez unidades resumidas según lo que remarcan las presentaciones de clase, con cuadros, trampas y un banco de preguntas de desarrollo con respuesta modelo (incluye consignas de exámenes anteriores).
+
 **Ver online:** https://pasquinell.github.io/psico-y-salud/
 
 ## Estructura

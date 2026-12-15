@@ -33,7 +33,8 @@ Pedido original, en resumen: un solo `index.html` sin build ni dependencias (sal
 2. `trabajo/parts/10_intro.html`: portada, cómo usar, mapa del programa (`{{MAPA}}`), gráfico año × orden (`{{VAIVEN}}`, `{{ULEGEND}}`).
 3. `trabajo/blocks/*.html` en orden alfabético: `uNN_00_head.html` (encabezado de unidad), `uNN_KK.html` (bloques), `uNN_99_repaso.html` (repaso de unidad).
 4. `trabajo/parts/95_cierre.html`: «Cinco hilos» y preguntas integradoras del curso (`#hilos`).
-5. `trabajo/parts/99_tail.html`: léxico (`{{LEXICO}}`), pie y todo el JS.
+5. `trabajo/parts/97_*.html` en orden alfabético: estudio rápido desde las clases (ver § 12).
+6. `trabajo/parts/99_tail.html`: léxico (`{{LEXICO}}`), pie y todo el JS.
 
 Los marcadores se rellenan desde los atributos de los bloques (mapa y gráfico) y desde `trabajo/lex/*.tsv` (léxico: `término<TAB>año<TAB>autor<TAB>id de bloque<TAB>definición`). Opciones: `units=3,4` (sólo esas unidades) y `out=RUTA`.
 
@@ -56,7 +57,7 @@ Los marcadores se rellenan desde los atributos de los bloques (mapa y gráfico) 
 - **U9** Relación asistencial: b9-1 Tizón (s/f) · b9-2 Nieto-Munuera 2004 cap. 5 · b9-3 Nieto-Munuera 2004 cap. 7 · b9-4 Moreno-Altamirano 2007 · b9-5 Rodríguez Silva 2006.
 - **U10** Intervenciones: b10-1 Martín Alfonso 2003 · b10-2 Fernandes Alves et al. 2009 · b10-3 Buitrago et al. (s/f) · b10-4 Morales Calatayud 2009 (APS) · b10-5 Morales Calatayud 2009 (hospitales) · b10-6 Giménez y Suárez 2017 + Protesoni (s/f) · b10-7 Perea Negreira (s/f).
 
-Secciones de apoyo: portada `#portada`, `#como-usar`, `#mapa` (tabla generada), `#vaiven` (gráfico año × orden del programa, generado; textos s/f en una franja aparte), repasos `r1`…`r10` al final de cada unidad (tarjetas, a veces un `.hilo`, 2 preguntas integradoras), cierre `#hilos` (cinco hilos + 3 preguntas integradoras del curso) y `#lexico` (buscador; chip rojo = año del texto del programa donde aparece el término, no fecha de invención).
+Secciones de apoyo: portada `#portada`, `#como-usar`, `#mapa` (tabla generada), `#vaiven` (gráfico año × orden del programa, generado; textos s/f en una franja aparte), repasos `r1`…`r10` al final de cada unidad (tarjetas, a veces un `.hilo`, 2 preguntas integradoras), cierre `#hilos` (cinco hilos + 3 preguntas integradoras del curso), estudio rápido desde las clases `#clases`, `#c1`…`#c10`, `#c-preguntas` (§ 12) y `#lexico` (buscador; chip rojo = año del texto del programa donde aparece el término, no fecha de invención).
 
 ### Anatomía de cada bloque
 
@@ -123,7 +124,7 @@ Ver `../CLAUDE.md`. Resumen: remoto `git@github-pasquinell:Pasquinell/psico-y-sa
 - **Años:** el de la cita del programa. Sin año confirmado → `s/f` (chip) y `data-year=""`. Cuando un bloque agrupa textos, el primer chip es el del texto principal.
 - **Agrupamientos:** textos muy breves o articulados en el material se agruparon para que los 20 V/F no se repitan (ver § 4 y las notas por unidad).
 - **Casos:** cuando el material no trae un caso, algunos recuadros usan escenas inventadas con fines didácticos, rotuladas «ilustrativo» / «hipotético».
-- **Pendiente conocido:** las preguntas de exámenes anteriores mencionan contenidos que el material no cubre (p. ej. Castro: teoría del etiquetamiento, Goffman, Freidson; Vázquez: Frenk y Bobadilla). No se agregaron por no poder verificarlos; conviene completarlos con los textos originales.
+- **Pendiente conocido:** las preguntas de exámenes anteriores mencionan contenidos que el material no cubre (p. ej. Castro: teoría del etiquetamiento, Goffman, Freidson). No se agregaron por no poder verificarlos; conviene completarlos con los textos originales. El modelo de Frenk et al. (1991, vía Vázquez) y el de Dahlgren y Whitehead ya figuran en el estudio rápido (`#c3`), tomados de la clase de la Unidad 3; en los bloques siguen sólo como nota.
 
 ## 11. Notas por unidad (correcciones al material de entrada, datos no confirmados, diagramas)
 
@@ -547,3 +548,23 @@ El concepto de «intervenir» (Montero, 2002; RAE) y los criterios para que una 
 10. b10-7: desajustes (deben/pueden/se les pide), tres categorías de resultados y tensión modelo clínico / comunitario.
 
 (El preview cuenta 11 «diagramas» porque incluye el gráfico año × orden.)
+
+## 12. Estudio rápido desde las clases (dic. 2026)
+
+Sección agregada al final, entre `#hilos` y `#lexico`, a pedido del autor. Objetivo: repaso corto, pegado a las presentaciones de clase, con preguntas de desarrollo probables. Que el **examen final** sea de desarrollo lo indica el autor (los parciales siguen siendo sobre todo V/F, § 1); en exámenes anteriores la consigna pedía una carilla por respuesta.
+
+**Archivos:** `trabajo/parts/97_a_clases_u1-5.html` (intro `#clases` + `#c1`…`#c5`), `97_b_clases_u6-10.html` (`#c6`…`#c10`), `97_c_preguntas.html` (`#c-preguntas`). `build.py` los incluye con un glob `parts/97_*.html`.
+
+**Estructura:** cada sección es `section.repaso` con `data-u` (color y badge de unidad), `data-year=""` y `data-rtoc` (título en el índice). No usan `bloque`, `tema-h` ni `data-toc`: así no entran al mapa, al gráfico año × orden ni a los chequeos de 3 desarrollo + 20 V/F. El índice (JS en `99_tail.html`) arma el grupo «Estudio rápido · clases» desde `[data-rtoc]`. Por unidad: `.rgrid` de tarjetas, tablas `.mapa` (con `.rap` si tienen hasta 3 columnas: sin ancho mínimo, para que no desborden en móvil; CSS nuevo en `00_head.html`), a veces un `.hilo`, `call nota` (diferencias clase/bloque), `call warn` (trampas, con enlaces a los bloques) y una pregunta de desarrollo (salvo `#c10`, cuyas preguntas están en el banco). Al final, 21 preguntas: 6 consignas (examen jul. 2021: campaña «Hoy empiezo a vivir sano»; definición OMS de salud mental, según los apuntes del mismo examen; examen feb. 2023: debut de diabetes tipo 1; consignas de clase: siniestro frente a una escuela, policlínica de ASSE en «Rincón del Monte»; ejercicio de apuntes sin origen confirmado: programa de diabetes 1000 → 200 inscriptos) y 15 por unidad. Sin scrollies ni SVG.
+
+**Fuentes y criterio:** presentaciones de clase de las unidades 1-10 (en `recursos/Recursos_base/`, fuera de git), consignas (las imágenes dentro de los .docx de viñetas son los enunciados reales), apuntes de estudiantes, no verificados. Orden de confianza: clases > bloques > apuntes. Los apuntes se usaron para saber qué se pregunta y cómo se arma la respuesta, no como fuente de datos. En el sitio no se nombra a docentes, estudiantes ni archivos: se dice «en clase».
+
+**Diferencias clase / bloques (avisadas en recuadros Nota):**
+- Accesibilidad: la clase da 5 dimensiones + 2 ejes (información, participación); b7-1 cuenta 6 dimensiones.
+- Castellanos: la clase llama «individual (micro)» al nivel que los bloques llaman «singular».
+- Usos de la epidemiología: 3 en la clase, 4 en Alarcón (b5-1).
+- Primer nivel: 80 % (clase y b10-7) frente a 95 % entre primero y segundo (Vignolo, b6-4); se aclara que no se contradicen.
+
+**No se usaron** (sólo en apuntes, sin confirmar): Resolución 1165/2021, prevención cuaternaria, «desiertos alimentarios», afirmaciones sobre qué modelo «prefiere la cátedra», el ejemplo de la televisión como satisfactor. La frase de Menéndez sobre la APS reducida a «atención primaria médica» se fecha en 1998 (texto posterior al de 1985).
+
+**Verificado:** `check.py` sin problemas; `cdp.mjs` a 1400 y 390 px sin errores JS ni desborde; captura en oscuro (forzando `data-theme="dark"`).
