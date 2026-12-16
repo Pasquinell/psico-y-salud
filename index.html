@@ -117,7 +117,7 @@ strong{font-weight:650}
 .scrim.on{opacity:1;pointer-events:auto}
 
 /* ===== hero ===== */
-.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 60px;position:relative;overflow:hidden}
+.hero{min-height:calc(var(--vh,1vh)*100);display:flex;align-items:center;padding:110px 0 60px;position:relative;overflow:hidden}
 .hero .kicker{font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:600}
 .hero h1{font-size:clamp(46px,7.6vw,104px);font-weight:350;margin:.15em 0 .25em;line-height:1.02}
 .hero h1 em{color:var(--brick);font-weight:300}
@@ -258,27 +258,27 @@ details.preg.dev summary .n{font-family:var(--sans);font-style:normal;font-size:
 .scrolly.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 .scrolly.flip .fig{order:-1}
 .steps{position:relative;z-index:2}
-.step{min-height:78vh;display:flex;align-items:center;padding:6vh 0}
-.step:first-child{min-height:62vh}
-.step:last-child{min-height:84vh}
+.step{min-height:calc(var(--vh,1vh)*78);display:flex;align-items:center;padding:calc(var(--vh,1vh)*6) 0}
+.step:first-child{min-height:calc(var(--vh,1vh)*62)}
+.step:last-child{min-height:calc(var(--vh,1vh)*84)}
 .step .sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow);opacity:.35;transition:opacity .45s,transform .45s;transform:translateY(8px);width:100%;cursor:pointer}
 .step.active .sc{opacity:1;transform:none;border-color:color-mix(in srgb,var(--uc,var(--green)) 45%,var(--line))}
 .step .sc h5{font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--uc,var(--green));margin:0 0 6px;font-weight:700}
 .step .sc p{margin:.4em 0}
 .step .sc ul{margin:.3em 0;padding-left:1.1em}
-.fig{position:sticky;top:84px;height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:center;z-index:1}
+.fig{position:sticky;top:84px;height:calc(var(--vh,1vh)*100 - 110px);display:flex;flex-direction:column;justify-content:center;z-index:1}
 .fig .frame{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);width:100%}
 .fig .cap{font-family:var(--sans);font-size:12px;color:var(--ink2);margin:10px 4px 0;line-height:1.4}
-.fig svg{width:100%;height:auto;display:block;max-height:calc(100vh - 190px)}
+.fig svg{width:100%;height:auto;display:block;max-height:calc(var(--vh,1vh)*100 - 190px)}
 @media (max-width:900px){
   .scrolly,.scrolly.flip{grid-template-columns:1fr;gap:0}
   .scrolly .fig,.scrolly.flip .fig{order:-1}
-  .fig{top:64px;height:auto;max-height:50vh;padding:6px 0;background:var(--paper);z-index:3}
+  .fig{top:64px;height:auto;max-height:calc(var(--vh,1vh)*50);padding:6px 0;background:var(--paper);z-index:3}
   .fig .frame{padding:8px;border-radius:12px}
-  .fig svg{max-height:calc(50vh - 30px)}
+  .fig svg{max-height:calc(var(--vh,1vh)*50 - 30px)}
   .fig .cap{display:none}
-  .step{min-height:64vh;align-items:flex-end;padding:0 0 6vh}
-  .step:first-child{min-height:40vh}
+  .step{min-height:calc(var(--vh,1vh)*64);align-items:flex-end;padding:0 0 calc(var(--vh,1vh)*6)}
+  .step:first-child{min-height:calc(var(--vh,1vh)*40)}
   .step .sc{background:color-mix(in srgb,var(--card) 95%,transparent)}
 }
 
@@ -377,7 +377,7 @@ footer p{max-width:720px;margin:.6em auto}
 .lead-drop::first-letter{font-family:var(--display);float:left;font-size:3.4em;line-height:.85;padding:6px 8px 0 0;color:var(--brick)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
-<script>document.documentElement.classList.add('js');try{var __t=localStorage.getItem("pys-theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');document.documentElement.style.setProperty('--vh',innerHeight/100+'px');try{var __t=localStorage.getItem("pys-theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 </head>
 <body>
 <!-- marcadores de flecha globales: se definen una sola vez -->
@@ -12574,7 +12574,14 @@ footer p{max-width:720px;margin:.6em auto}
   }
   var bar = document.getElementById("progress"), ticking = false;
   window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener("resize", update);
+  /* --vh (puesto en <head>) congela la altura de pantalla: sólo se recalcula si cambia el ancho (rotación).
+     Si siguiera a innerHeight, la barra del navegador del iPad/iPhone al ocultarse o aparecer cambiaría
+     el alto de los ~490 pasos y todo lo de abajo se correría miles de px (la página "salta" de sección). */
+  var vhW = window.innerWidth;
+  window.addEventListener("resize", function(){
+    if (window.innerWidth !== vhW){ vhW = window.innerWidth; root.style.setProperty("--vh", window.innerHeight / 100 + "px"); }
+    update();
+  });
   update();
 
   /* ---------- aparición suave ---------- */

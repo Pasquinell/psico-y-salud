@@ -79,6 +79,7 @@ Secciones de apoyo: portada `#portada`, `#como-usar`, `#mapa` (tabla generada), 
 - **Invariante:** el `data-s` máximo de un diagrama no supera la cantidad de pasos (lo controla `check.py`).
 - Índice automático desde `data-toc` / `data-tema` / `data-u`. Tema oscuro: `prefers-color-scheme` + botón ◐, guardado en `localStorage` (`pys-theme`) dentro de try/catch.
 - Móvil (≤ 900 px): diagrama fijo arriba (máx. 50 vh), pasos debajo. A 390 px, `scrollWidth == innerWidth` (verificado).
+- **Alturas en `--vh`, no en `vh`.** Las alturas de pasos, `.fig` y `.hero` usan `calc(var(--vh,1vh)*N)`. `--vh` se fija en `<head>` con `innerHeight/100` y sólo se recalcula si cambia el ancho (rotación). Motivo: con ~490 pasos en `vh`, que la barra del navegador del iPad aparezca u oculte (−60 px de alto) corría el Estudio rápido unos 21 000 px, y la página «saltaba» varias secciones (p. ej. de `#c1` al triángulo de `b10-7`). Medido en Chrome emulado a 820×1180 y 1180×820: 20 772 / 22 329 px antes, 0 px después. No usar `vh` nuevo en elementos dentro del flujo.
 
 ## 6. Vocabulario SVG
 
