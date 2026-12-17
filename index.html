@@ -117,7 +117,7 @@ strong{font-weight:650}
 .scrim.on{opacity:1;pointer-events:auto}
 
 /* ===== hero ===== */
-.hero{min-height:calc(var(--vh,1vh)*100);display:flex;align-items:center;padding:110px 0 60px;position:relative;overflow:hidden}
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 60px;position:relative;overflow:hidden}
 .hero .kicker{font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:600}
 .hero h1{font-size:clamp(46px,7.6vw,104px);font-weight:350;margin:.15em 0 .25em;line-height:1.02}
 .hero h1 em{color:var(--brick);font-weight:300}
@@ -258,27 +258,27 @@ details.preg.dev summary .n{font-family:var(--sans);font-style:normal;font-size:
 .scrolly.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 .scrolly.flip .fig{order:-1}
 .steps{position:relative;z-index:2}
-.step{min-height:calc(var(--vh,1vh)*78);display:flex;align-items:center;padding:calc(var(--vh,1vh)*6) 0}
-.step:first-child{min-height:calc(var(--vh,1vh)*62)}
-.step:last-child{min-height:calc(var(--vh,1vh)*84)}
+.step{min-height:78vh;display:flex;align-items:center;padding:6vh 0}
+.step:first-child{min-height:62vh}
+.step:last-child{min-height:84vh}
 .step .sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow);opacity:.35;transition:opacity .45s,transform .45s;transform:translateY(8px);width:100%;cursor:pointer}
 .step.active .sc{opacity:1;transform:none;border-color:color-mix(in srgb,var(--uc,var(--green)) 45%,var(--line))}
 .step .sc h5{font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--uc,var(--green));margin:0 0 6px;font-weight:700}
 .step .sc p{margin:.4em 0}
 .step .sc ul{margin:.3em 0;padding-left:1.1em}
-.fig{position:sticky;top:84px;height:calc(var(--vh,1vh)*100 - 110px);display:flex;flex-direction:column;justify-content:center;z-index:1}
+.fig{position:sticky;top:84px;height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:center;z-index:1}
 .fig .frame{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);width:100%}
 .fig .cap{font-family:var(--sans);font-size:12px;color:var(--ink2);margin:10px 4px 0;line-height:1.4}
-.fig svg{width:100%;height:auto;display:block;max-height:calc(var(--vh,1vh)*100 - 190px)}
+.fig svg{width:100%;height:auto;display:block;max-height:calc(100vh - 190px)}
 @media (max-width:900px){
   .scrolly,.scrolly.flip{grid-template-columns:1fr;gap:0}
   .scrolly .fig,.scrolly.flip .fig{order:-1}
-  .fig{top:64px;height:auto;max-height:calc(var(--vh,1vh)*50);padding:6px 0;background:var(--paper);z-index:3}
+  .fig{top:64px;height:auto;max-height:50vh;padding:6px 0;background:var(--paper);z-index:3}
   .fig .frame{padding:8px;border-radius:12px}
-  .fig svg{max-height:calc(var(--vh,1vh)*50 - 30px)}
+  .fig svg{max-height:calc(50vh - 30px)}
   .fig .cap{display:none}
-  .step{min-height:calc(var(--vh,1vh)*64);align-items:flex-end;padding:0 0 calc(var(--vh,1vh)*6)}
-  .step:first-child{min-height:calc(var(--vh,1vh)*40)}
+  .step{min-height:64vh;align-items:flex-end;padding:0 0 6vh}
+  .step:first-child{min-height:40vh}
   .step .sc{background:color-mix(in srgb,var(--card) 95%,transparent)}
 }
 
@@ -377,7 +377,7 @@ footer p{max-width:720px;margin:.6em auto}
 .lead-drop::first-letter{font-family:var(--display);float:left;font-size:3.4em;line-height:.85;padding:6px 8px 0 0;color:var(--brick)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
-<script>document.documentElement.classList.add('js');document.documentElement.style.setProperty('--vh',innerHeight/100+'px');try{var __t=localStorage.getItem("pys-theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var __t=localStorage.getItem("pys-theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 </head>
 <body>
 <!-- marcadores de flecha globales: se definen una sola vez -->
@@ -11301,13 +11301,35 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 1</div>
     <h3>¿Por qué surge la psicología de la salud y qué la distingue de otras psicologías?</h3>
-    <div class="rgrid">
+    <p class="narrow" style="padding:0;margin-left:0">La unidad abre el curso con una pregunta sobre la propia disciplina. Durante buena parte del siglo XX la psicología trabajó sobre la enfermedad y con un enfoque individual. La clase reconstruye por qué, desde fines de los años 60, aparece una rama que toma como objeto todo el proceso salud-enfermedad-atención, qué ramas anteriores retoma y cómo se desarrolló en Uruguay. Ojo con los años: de <b>Morales Calatayud</b> se usan <b>cuatro</b> referencias distintas (1997, 2009, 2012 y 2015), y en el examen conviene no mezclarlas.</p>
+
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Morales Calatayud (1997)</td><td>La <b>definición</b> que cita la clase: rama aplicada que estudia los componentes del proceso salud-enfermedad y de la atención. Es la que revisan Piña y Rivera.</td><td>clase · <a href="#b1-3">1.3</a></td></tr>
+        <tr><td class="n">Morales Calatayud (2009)</td><td>Retoma la definición como rama aplicada y suma de forma explícita lo <b>subjetivo</b>. No es una psicología nueva: integra la tradición individual y la social, pero se ocupa del proceso completo y pone el énfasis en promover y prevenir.</td><td><a href="#b1-1">1.1</a></td></tr>
+        <tr><td class="n">Morales Calatayud (2012)</td><td>Balance del campo: <b>avances y dificultades</b>. Reconocimiento por debajo de lo necesario, freno biomédico, investigación centrada en lo crónico, desarrollo desigual en América Latina.</td><td>clase</td></tr>
+        <tr><td class="n">Morales Calatayud (2015)</td><td>La relación entre psicología y salud es «esencial y necesaria» y excede la salud mental: <b>tensiones, logros y potencialidades</b>.</td><td><a href="#b1-2">1.2</a></td></tr>
+        <tr><td class="n">Stone (1991)</td><td>Ubica el nacimiento de la psicología de la salud en EE. UU. a inicios de los 70.</td><td>clase</td></tr>
+        <tr><td class="n">Saforcada (2012, compl.)</td><td>La <b>psicología sanitaria</b> argentina de los 70, antecedente latinoamericano del campo.</td><td>clase</td></tr>
+        <tr><td class="n">Giorgi (2002)</td><td>La psicología de la salud como proyecto <b>académico, profesional y político</b> de transformación.</td><td>clase · <a href="#b1-1">1.1</a></td></tr>
+        <tr><td class="n">Mucci y Benaim (compl.)</td><td>El campo como <b>caleidoscopio</b>: piezas diversas, en construcción, que dependen del objeto y de la mirada.</td><td>clase</td></tr>
+        <tr><td class="n">Piña y Rivera (2006)</td><td>Crítica: las definiciones se multiplicaron <b>sin modelo teórico</b> y no delimitan lo psicológico. Proponen un modelo psicológico de la salud biológica.</td><td><a href="#b1-3">1.3</a></td></tr>
+        <tr><td class="n">Carrasco (años 60-70)</td><td>Psicología <b>crítico-alternativa</b> en Uruguay, base ética de los soportes del Instituto.</td><td>clase · <a href="#b1-2">1.2</a></td></tr>
+        <tr><td class="n">Instituto de Psicología de la Salud (2010)</td><td>Los <b>nueve soportes</b> de la psicología de la salud uruguaya, de la concepción de ser humano a la APS.</td><td><a href="#b1-2">1.2</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rgrid" style="margin-top:18px">
       <div class="card"><span class="y">Contexto</span><h5>Tres fuerzas que la empujan</h5><p><b>Cambios y demandas sociales</b>: nuevos perfiles poblacionales y epidemiológicos, cambios culturales, más desigualdad y psicopatologización del malestar. <b>Cambio en las concepciones de salud</b>: agotamiento del modelo biomédico, salud como derecho frente a su mercantilización, salud como proceso integral. <b>Crítica a las prácticas psicológicas</b>: disociación salud física / mental, lo psicológico separado de lo social e histórico, enfoque individual, sesgo patologizante, subordinación al saber médico, elitismo.</p></div>
       <div class="card"><span class="y">Cambio de paradigma</span><h5>Del foco al énfasis</h5><p>De lo biológico a lo social; de la enfermedad a la salud; de curar a promover y prevenir; del individuo a la comunidad. La concepción de salud que la acompaña es <b>holística y ecológica</b> e incluye lo subjetivo, saca el eje de las instituciones sanitarias hacia los espacios cotidianos donde se produce la vida y devuelve a las personas el protagonismo sobre su salud.</p></div>
       <div class="card"><span class="y">Antecedentes</span><h5>Cuatro ramas previas</h5><p>De orientación individual: <b>psicología clínica</b> (trastornos, abordajes individuales, tests, psicoterapias), <b>psicología médica</b> (lo psicológico de la enfermedad orgánica, relación médico-paciente, psicosomática) y <b>medicina conductual</b> (años 70, comportamientos aprendidos en la enfermedad somática, modificación de conducta). De orientación social: <b>psicología comunitaria</b> (la comunidad como objeto, crítica al asistencialismo, participación, promoción y prevención).</p></div>
       <div class="card"><span class="y">Morales Calatayud · 1997</span><h5>La definición que hay que saber</h5><p>Rama aplicada de la psicología que estudia los <b>componentes subjetivos y de comportamiento del proceso salud-enfermedad y de la atención</b>: los procesos psicológicos que participan en el estado de salud, en el riesgo de enfermar, en la condición de enfermedad y en la recuperación, y las circunstancias interpersonales de la prestación de servicios. En la práctica: promoción, prevención, atención a enfermos y personas con secuelas, y mejora de los servicios.</p></div>
-      <div class="card"><span class="y">Giorgi · 2002</span><h5>Un proyecto también político</h5><p>Para Giorgi la psicología de la salud es un <b>proyecto académico, profesional y político</b> que busca estudiar, comprender y transformar lo que los seres humanos y sus colectivos producen (afectos, cogniciones, actitudes, vínculos, imaginarios) en relación con el proceso salud-enfermedad-curación y sus instituciones. Mucci y Benaim la comparan con un <b>caleidoscopio</b>: piezas diversas en construcción permanente, que deben ajustarse al objeto y dependen de la mirada.</p></div>
-      <div class="card"><span class="y">Morales Calatayud · 2012</span><h5>Avances y dificultades</h5><p>Reconocimiento académico, pero por debajo de sus posibilidades y de las necesidades sociales. El predominio biomédico la frena o la encierra en «salud mental». La investigación se concentra en las enfermedades crónicas y poco en promoción y prevención. Desarrollo desigual en América Latina. El cambio de paradigma en salud y el desarrollo del campo se potencian mutuamente.</p></div>
+      <div class="card"><span class="y">Giorgi · 2002</span><h5>Un proyecto también político</h5><p>Para Giorgi la psicología de la salud es un <b>proyecto académico, profesional y político</b> que busca estudiar, comprender y transformar lo que los seres humanos y sus colectivos producen (afectos, cogniciones, actitudes, vínculos, imaginarios) en relación con el proceso salud-enfermedad-curación y sus instituciones. Mucci y Benaim la comparan con un <b>caleidoscopio</b>: piezas diversas en construcción permanente, que deben ajustarse al objeto y dependen de la mirada.</p><p>Las dos definiciones se complementan. La de Morales Calatayud dice <b>qué estudia</b> el campo. La de Giorgi agrega <b>para qué</b>: transformar, lo que supone una toma de posición.</p></div>
+      <div class="card"><span class="y">Stone · Morales Calatayud · Saforcada</span><h5>¿Cuándo y dónde nace?</h5><p>No hay una sola fecha. <b>Stone</b> (1991) ubica el nacimiento en <b>EE. UU. a inicios de los 70</b>. <b>Morales Calatayud</b> lo ubica antes, en <b>Cuba a fines de los 60</b>, y señala también la <b>psicología sanitaria</b> de <b>Saforcada</b> en la Argentina de los 70. Para el examen alcanza con saber que hay más de un origen y quién propone cada uno.</p></div>
+      <div class="card"><span class="y">Morales Calatayud · 2012</span><h5>Avances y dificultades</h5><p>Es el balance del campo que retoma la clase. <b>No es</b> el texto de 2009 del programa (que explica qué es la psicología de la salud) ni el de 2015 (tensiones, logros y potencialidades). Señala: reconocimiento académico, pero <b>por debajo</b> de sus posibilidades y de las necesidades sociales; el predominio de los modelos biomédicos frena su entrada a los sistemas sanitarios o la limita a los servicios de salud mental; la investigación se centra en los aspectos psicológicos de las <b>enfermedades crónicas</b> y poco en promoción y prevención; el desarrollo es <b>desigual</b> en América Latina (se ve en la existencia o no de sociedades científicas). Y una idea de cierre: hay una <b>relación virtuosa</b> entre el cambio de paradigma en salud y el desarrollo del campo.</p></div>
+      <div class="card"><span class="y">Piña y Rivera · 2006</span><h5>La crítica: definiciones sin teoría</h5><p>Piña y Rivera revisan seis definiciones del campo, de Stone (1979) a Morales (1997). Todas comparten un rasgo: se plantean <b>sin un modelo teórico</b>, y por eso describen lo psicológico de manera genérica y no lo delimitan. Proponen partir de un <b>modelo psicológico de la salud biológica</b>, en el que lo psicológico es la <b>dimensión individualizada</b> de la interacción entre lo biológico y lo sociocultural. Desde ahí piensan al psicólogo de la salud como un educador en sentido amplio. Sirve como contrapunto: la definición de Morales (1997) está entre las que revisan, y para ellos también le falta el modelo.</p></div>
     </div>
 
     <h4 class="eyebrow" style="margin-top:28px;color:var(--uc)">Uruguay: hitos para ubicar en el tiempo</h4>
@@ -11321,15 +11343,25 @@ footer p{max-width:720px;margin:.6em auto}
 
     <div class="card" style="margin-top:14px"><h4>Los nueve soportes del Instituto de Psicología de la Salud (2010)</h4><p style="font-size:16px">1) Ser humano como «ser inconcluso», histórica, social y culturalmente determinado, producto y productor de su realidad. 2) Posición ética crítico-alternativa: el ser humano y su entorno como unidad. 3) Epistemología de la complejidad (Morin), multirreferencialidad e interdisciplina. 4) Pertinencia y destino social del conocimiento. 5) Las políticas públicas como texto, contexto y objeto. 6) Eclecticismo dinámico crítico: <b>antidogmático</b>, varias escuelas sometidas a la crítica de la praxis. 7) La cultura como articuladora de lo sociohistórico y lo subjetivo. 8) Perspectivas de derechos humanos, género y generaciones. 9) La APS como concepción orientadora.</p></div>
 
-    <div class="call warn"><span class="lab">Trampas</span>El eclecticismo de los soportes es <b>antidogmático</b>, no dogmático. La psicología de la salud no es sinónimo de «salud mental» ni de psicología clínica en el hospital: abarca promoción, prevención y servicios. Morales fecha el nacimiento en Cuba a <b>fines de los 60</b>; Stone, en EE. UU. a <b>inicios de los 70</b>; Saforcada, la psicología sanitaria en Argentina en los 70. Bloques largos: <a href="#b1-1">1.1</a>, <a href="#b1-2">1.2</a>, <a href="#b1-3">1.3</a>.</div>
+    <div class="call nota"><span class="lab">Nota · clase y bloques</span>La clase fecha en <b>1997</b> la definición de Morales Calatayud con «componentes subjetivos y de comportamiento». En <a href="#b1-3">1.3</a>, la versión de 1997 que revisan Piña y Rivera dice solo «componentes de comportamiento»; lo <b>subjetivo</b> aparece de forma explícita en el texto de 2009 (<a href="#b1-1">1.1</a>). Si te preguntan por la definición, citá la de 2009 o aclarás la diferencia. Stone también aparece con dos años: <b>1991</b> en la clase (fecha del nacimiento del campo) y <b>1979</b> en 1.3 (su definición amplia).</div>
+
+    <div class="call warn"><span class="lab">Trampas</span>El eclecticismo de los soportes es <b>antidogmático</b>, no dogmático. La psicología de la salud no es sinónimo de «salud mental» ni de psicología clínica en el hospital: abarca promoción, prevención y servicios. Morales fecha el nacimiento en Cuba a <b>fines de los 60</b>; Stone, en EE. UU. a <b>inicios de los 70</b>; Saforcada, la psicología sanitaria en Argentina en los 70. Morales Calatayud: <b>1997</b> es la definición tal como la cita la clase y la revisan Piña y Rivera, <b>2009</b> el texto del programa que la retoma agregando «subjetivos», <b>2012</b> el balance de avances y dificultades y <b>2015</b> las tensiones, logros y potencialidades. Bloques largos: <a href="#b1-1">1.1</a>, <a href="#b1-2">1.2</a>, <a href="#b1-3">1.3</a>.</div>
 
     <div class="desarrollo">
-      <h4>Pregunta probable</h4>
+      <h4>Preguntas probables</h4>
       <details class="preg dev"><summary><span class="n">1</span>¿Qué condiciones explican el surgimiento de la psicología de la salud y en qué se diferencia de la psicología clínica, la psicología médica y la medicina conductual?</summary>
         <div class="ans">
           <p>Surge de tres movimientos que se cruzan. Cambian las demandas sociales: envejecimiento, enfermedades crónicas, más desigualdad y un malestar que tiende a psicopatologizarse. Cambian las concepciones de salud: se agota el modelo biomédico y la salud pasa a pensarse como proceso integral y como derecho. Y se critica la propia psicología: individual, patologizante, separada de lo social y subordinada al saber médico.</p>
           <p>Las ramas anteriores se ocupaban de la <b>enfermedad</b>: la clínica, de los trastornos psicológicos; la psicología médica, de los aspectos psicológicos de la enfermedad orgánica y la relación médico-paciente; la medicina conductual, de los comportamientos que intervienen en la enfermedad somática. La psicología de la salud toma como objeto todo el <b>proceso salud-enfermedad-atención</b> (Morales Calatayud): procesos psicológicos en el estar sano, el riesgo, la enfermedad, la recuperación y la atención. Por eso suma la promoción, la prevención y la mejora de los servicios, y se acerca a la psicología comunitaria en su mirada social.</p>
           <p class="clave">Evalúa: ligar contexto, concepción de salud y tipo de práctica. Error típico: enumerar las ramas sin decir qué tienen en común (el foco en la enfermedad).</p>
+        </div>
+      </details>
+      <details class="preg dev"><summary><span class="n">2</span>¿Qué avances y dificultades de la psicología de la salud señala Morales Calatayud (2012)? Relaciónelos con el cambio de paradigma en salud y con la historia del campo en Uruguay.</summary>
+        <div class="ans">
+          <p>Morales Calatayud hace un balance ambivalente. El <b>avance</b> es que el campo tiene reconocimiento académico. Pero ese reconocimiento está <b>por debajo</b> de sus posibilidades y de las necesidades sociales. La principal dificultad es el predominio de los <b>modelos biomédicos</b>, que frena la entrada de la psicología a los sistemas sanitarios o la encierra en los servicios de salud mental. Además, la investigación se concentra en los aspectos psicológicos de las enfermedades crónicas y deja de lado la promoción y la prevención. Y el desarrollo es <b>desigual</b> entre los países de América Latina, como muestra la existencia o no de sociedades científicas.</p>
+          <p>El autor plantea una <b>relación virtuosa</b> con el cambio de paradigma en salud. Pasar de la enfermedad a la salud, de curar a promover y del individuo a la comunidad abre lugar para la psicología de la salud. Puede leerse también al revés: el desarrollo del campo ayuda a ese cambio. Mientras domine el modelo biomédico, el campo queda reducido.</p>
+          <p>La historia uruguaya lo ilustra. En la dictadura el psicólogo era sobre todo psicodiagnosticador y el plan de estudios de 1978 no incluía salud. Con la recuperación democrática y la influencia de Alma-Ata llegan los cursos de salud del plan 1988, el programa APEX-Cerro (1993), el libro compilado por Gandolfi (2002) y el Instituto de Psicología de la Salud (2010), cuyos soportes ponen la APS como concepción orientadora. El campo avanzó cuando cambió la concepción de salud dominante.</p>
+          <p class="clave">Evalúa: separar avances de dificultades y explicar la relación con el paradigma, con un ejemplo. Error típico: confundir este balance (2012) con el texto de 2009 o el de 2015, o enumerar dificultades sin explicar por qué el modelo biomédico es el obstáculo central.</p>
         </div>
       </details>
     </div>
@@ -11341,7 +11373,29 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 2</div>
     <h3>La salud no se deja definir de una vez: es histórica, social y multidimensional</h3>
-    <p class="narrow" style="padding:0;margin-left:0">La clase arranca con preguntas: ¿salud es normalidad? ¿hay un límite entre lo sano y lo enfermo? ¿salud física y salud mental son cosas distintas? ¿salud es adaptación? ¿es un estado o un proceso? ¿qué lugar ocupan la atención y lo social? Toda cultura tuvo un saber sobre cómo mantenerse sano y cómo recuperarse; la enfermedad es un quiebre del transcurso vital que limita, hace sufrir y recuerda la finitud.</p>
+    <p class="narrow" style="padding:0;margin-left:0">La clase arranca con preguntas: ¿salud es normalidad? ¿hay un límite entre lo sano y lo enfermo? ¿salud física y salud mental son cosas distintas? ¿salud es adaptación? ¿es un estado o un proceso? ¿qué lugar ocupan la atención y lo social? Toda cultura tuvo un saber sobre cómo mantenerse sano y cómo recuperarse; la enfermedad es un quiebre del transcurso vital que limita, hace sufrir y recuerda la finitud. Si la Unidad 1 dijo que la psicología de la salud se ocupa de todo el proceso salud-enfermedad-atención, esta unidad pregunta cómo se pensó ese proceso. Textos: <b>Morales Calatayud (2009)</b>, otro capítulo del mismo libro que 1.1; <b>De Lellis, Interlandi y Martino (2015)</b>, sobre definiciones y derecho; <b>García-Viniegras y González Benítez (2000)</b> con <b>Max-Neef (1986)</b>, sobre calidad de vida y necesidades; y <b>De Lellis (2010)</b>, sobre políticas públicas saludables. Ojo: «De Lellis» firma varios textos del curso; los dos de esta unidad no son los de la Unidad 4.</p>
+
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Morales Calatayud (2009)</td><td>De la explicación sobrenatural a la multicausal; el ser humano es <b>activo y social</b>.</td><td><a href="#b2-1">2.1</a></td></tr>
+        <tr><td class="n">Moragas (cit. por Weinstein)</td><td><b>Siete concepciones</b> de salud, cada una con su ubicación histórica.</td><td><a href="#b2-2">2.2</a></td></tr>
+        <tr><td class="n">Leriche</td><td>«El silencio de los órganos»: salud <b>por la negativa</b>.</td><td><a href="#b2-2">2.2</a></td></tr>
+        <tr><td class="n">OMS (1946)</td><td>Definición <b>afirmativa</b>, pero ideal, estática y subjetiva.</td><td><a href="#b2-2">2.2</a></td></tr>
+        <tr><td class="n">Terris</td><td>Saca el «completo» y agrega que la salud <b>permite funcionar</b>.</td><td><a href="#b2-2">2.2</a></td></tr>
+        <tr><td class="n">Ferrara (1975)</td><td>Salud como <b>enfrentar y resolver conflictos</b>.</td><td><a href="#b2-2">2.2</a></td></tr>
+        <tr><td class="n">Capote y Villar</td><td>Categoría biológica y social: un <b>bien social</b>.</td><td><a href="#b2-2">2.2</a></td></tr>
+        <tr><td class="n">De Lellis, Interlandi y Martino (2015)</td><td>Ordenan las definiciones de salud, de la ausencia de enfermedad al <b>proceso</b>, y las concepciones de Moragas; la salud como derecho.</td><td><a href="#b2-2">2.2</a></td></tr>
+        <tr><td class="n">Saforcada (2014)</td><td>Salud como <b>proceso complejo</b> con bienestar relativo (definición de la Cátedra I de Salud Pública y Salud Mental de la UBA, citada por Saforcada).</td><td><a href="#b2-2">2.2</a></td></tr>
+        <tr><td class="n">Weinstein (1989)</td><td>Salud como <b>conjunto de capacidades</b> biopsicosociales.</td><td>clase</td></tr>
+        <tr><td class="n">Contandriopoulos (1999)</td><td>Tres caras de la enfermedad: <b>disease, illness, sickness</b>.</td><td>clase</td></tr>
+        <tr><td class="n">Alma-Ata (1978) · Cuenca (2005)</td><td>Salud como <b>derecho</b> que exige a muchos sectores.</td><td><a href="#b2-2">2.2</a></td></tr>
+        <tr><td class="n">García-Viniegras y González Benítez (2000)</td><td>Calidad de vida = factores <b>objetivos + subjetivos</b>; bienestar psicológico.</td><td><a href="#b2-3">2.3</a></td></tr>
+        <tr><td class="n">Max-Neef (1986)</td><td><b>Necesidades</b> universales, <b>satisfactores</b> culturales.</td><td><a href="#b2-3">2.3</a></td></tr>
+        <tr><td class="n">De Lellis (2010)</td><td><b>Políticas públicas saludables</b> y otra formación del psicólogo.</td><td><a href="#b2-4">2.4</a></td></tr>
+      </tbody>
+    </table></div>
 
     <div class="tablewrap" style="margin-top:18px"><table class="mapa rap">
       <thead><tr><th>Momento</th><th>Cómo se explica la enfermedad</th></tr></thead>
@@ -11355,25 +11409,37 @@ footer p{max-width:720px;margin:.6em auto}
     </table></div>
 
     <div class="rgrid" style="margin-top:18px">
-      <div class="card"><span class="y">La tensión de fondo</span><h5>¿Mercancía o derecho?</h5><p>Salud como bien individual a resolver en el mercado, o como derecho que el Estado garantiza. La salud-enfermedad-atención se juega en tres niveles relacionados: <b>procesos, representaciones y prácticas</b>.</p></div>
-      <div class="card"><span class="y">Moragas</span><h5>Siete concepciones</h5><p>Somático-fisiológica (ausencia de enfermedad), psíquica (incluye lo anímico), sanitaria (estado positivo, prevención), político-legal (obligación o derecho), económica (salud y productividad), social (relatividad cultural, participación) e ideal.</p></div>
-      <div class="card"><span class="y">OMS · 1946</span><h5>Lo nuevo y lo criticable</h5><p>Nuevo: define en positivo e incluye lo mental y lo social. Criticable: equipara salud y bienestar, es una declaración ideal, no se puede operacionalizar, es estática («completo» no admite conflicto) y demasiado subjetiva.</p></div>
-      <div class="card"><span class="y">De estado a proceso</span><h5>Las otras definiciones</h5><p><b>Leriche</b>: el silencio de los órganos. <b>Terris</b>: bienestar que permite funcionar, sin «completo». <b>Ferrara</b> (1975): enfrentar y resolver conflictos. <b>Capote y Villar</b>: categoría biológica y social, en unidad dialéctica con la enfermedad. <b>Saforcada</b>: proceso complejo, interacción persona-ambiente, trama de la vida. <b>Weinstein</b>: un conjunto de capacidades (vital, goce, comunicación, creatividad, crítica, autocrítica, autonomía, solidaridad).</p></div>
-      <div class="card"><span class="y">Contandriopoulos</span><h5>Tres caras de la enfermedad</h5><p><b>Disease</b>: la diagnosticada (representación profesional). <b>Illness</b>: la sentida (representación profana). <b>Sickness</b>: la enfermedad como fenómeno social. Dependen de la posición social de la persona.</p></div>
-      <div class="card"><span class="y">García-Viniegras · Max-Neef</span><h5>Calidad de vida y necesidades</h5><p>Calidad de vida: interacción de factores <b>objetivos</b> (condiciones externas) y <b>subjetivos</b> (valoración de la propia vida). Max-Neef: las necesidades son pocas, clasificables e iguales en todas las culturas; lo que cambia son los <b>satisfactores</b>. Matriz de 9 necesidades axiológicas por 4 existenciales (ser, tener, hacer, estar). Las necesidades son también potencialidades. Satisfactores violadores, pseudosatisfactores, inhibidores, singulares y sinérgicos. Necesidad insatisfecha en el tiempo = pobrezas.</p></div>
+      <div class="card"><span class="y">Morales Calatayud · 2009</span><h5>De lo sobrenatural a la multicausalidad</h5><p>La historia del cuadro de arriba oscila entre lo <b>idealista</b> y lo <b>materialista</b>. La multicausalidad lleva a una concepción <b>ecológica</b>: agente, huésped y ambiente, y la historia natural de la enfermedad de <b>Leavell y Clark</b> (períodos prepatogénico y patogénico). Su crítica: supone un ser humano pasivo, cuando es <b>activo y social</b>. Salud y enfermedad forman un <b>continuo</b>.</p></div>
+      <div class="card"><span class="y">La tensión de fondo</span><h5>¿Mercancía o derecho?</h5><p>Salud como bien individual a resolver en el mercado, o como derecho que el Estado garantiza. Para la clase, la historia muestra el carácter social e histórico de la salud, que se juega en tres niveles: <b>procesos, representaciones y prácticas</b>. Del lado del derecho: la OMS, <b>Alma-Ata (1978)</b> (exige a muchos sectores, no sólo al de la salud) y <b>Cuenca (2005)</b> (la desigualdad es la raíz de la mala salud).</p></div>
+      <div class="card"><span class="y">Moragas (cit. por Weinstein)</span><h5>Siete concepciones</h5><p>Somático-fisiológica (ausencia de enfermedad), psíquica (incluye lo anímico; desde el s. XVIII), sanitaria (estado positivo, prevención), político-legal (obligación o derecho), económica (salud y productividad), social (relatividad cultural, participación) e ideal. La salud como derecho es la <b>político-legal</b>, no la social.</p></div>
+      <div class="card"><span class="y">Leriche · OMS · 1946</span><h5>Lo nuevo y lo criticable</h5><p>Leriche define por la negativa: la salud es «el <b>silencio de los órganos</b>». Deja afuera lo que no duele. La OMS (1946, vigente desde 1948) da el paso. Nuevo: define en positivo e incluye lo mental y lo social. Criticable: equipara salud y bienestar, es una declaración ideal, no se puede operacionalizar, es estática («completo» no admite conflicto) y demasiado subjetiva.</p></div>
+      <div class="card"><span class="y">De estado a proceso</span><h5>Las otras definiciones</h5><p><b>Terris</b>: bienestar que permite funcionar, sin «completo». <b>Ferrara</b> (1975): enfrentar y resolver conflictos. <b>Capote y Villar</b>: categoría biológica y social, en unidad dialéctica con la enfermedad. <b>Saforcada</b> (2014): proceso complejo, bienestar «relativo» (el máximo posible en cada momento histórico), interacción persona-ambiente. <b>Weinstein</b> (1989): un conjunto de capacidades (vital, goce, comunicación, creatividad, crítica, autocrítica, autonomía, solidaridad). Síntesis de 2.2: la salud es una <b>construcción social</b> y un proceso.</p></div>
+      <div class="card"><span class="y">Contandriopoulos · 1999</span><h5>Tres caras de la enfermedad</h5><p><b>Disease</b>: la diagnosticada (representación profesional). <b>Illness</b>: la sentida (representación profana). <b>Sickness</b>: la enfermedad como fenómeno social. Dependen de la posición social de la persona.</p></div>
+      <div class="card"><span class="y">García-Viniegras y González Benítez · 2000</span><h5>Calidad de vida</h5><p>Interacción de factores <b>objetivos</b> (condiciones externas) y <b>subjetivos</b> (valoración de la propia vida). El núcleo subjetivo es el <b>bienestar psicológico</b>, que incluye la satisfacción (balance entre expectativas y logros). Un alto <b>nivel de vida</b> no la garantiza.</p></div>
+      <div class="card"><span class="y">Max-Neef · 1986</span><h5>Necesidades y satisfactores</h5><p>Economista chileno. El desarrollo se refiere a las <b>personas</b>, no a los objetos. Las necesidades son pocas, clasificables e iguales en todas las culturas; lo que cambia son los <b>satisfactores</b>, que no son bienes. Matriz de 9 necesidades axiológicas por 4 existenciales (ser, tener, hacer, estar). Satisfactores violadores, pseudosatisfactores, inhibidores, singulares y <b>sinérgicos</b> (ejemplo del autor: la lactancia materna). Las necesidades son también <b>potencialidades</b>. Las limitaciones en su satisfacción generan <b>pobrezas</b>; si la falta se prolonga, dice la clase, genera patologías.</p></div>
+      <div class="card"><span class="y">De Lellis · 2010</span><h5>Políticas públicas saludables</h5><p>Con la <b>transición epidemiológica</b> predominan las patologías degenerativas, ligadas a estilos de vida y ambiente, y la respuesta sigue siendo individualista y fragmentada. Propone políticas <b>intersectoriales</b> que abren lugar al potencial <b>salutogénico</b> de la psicología. Pero la formación es <b>cartesiana</b> y hospitalocéntrica: hay que orientarla a la APS.</p></div>
     </div>
 
     <div class="call caso"><span class="lab">Ejercicio de clase · Max-Neef</span>Elegí una necesidad (subsistencia, protección, afecto, entendimiento, participación, ocio, creación, identidad, libertad) y anotá qué satisfactores la cubrieron en las últimas 24 horas y de qué tipo son. Ejemplo: una comida compartida en familia puede funcionar como satisfactor sinérgico (subsistencia, afecto, identidad). Practicarlo sirve para una pregunta de aplicación.</div>
 
-    <div class="call warn"><span class="lab">Trampas</span>Para Max-Neef lo que varía con la cultura son los satisfactores, <b>no</b> las necesidades. La crítica a la OMS no es que «no incluye lo social»: lo incluye; el problema es que es ideal, estática y no operacionalizable. El dualismo cartesiano explica la separación entre salud mental y física, no la teoría humoral. Bloques largos: <a href="#b2-1">2.1</a>, <a href="#b2-2">2.2</a>, <a href="#b2-3">2.3</a>, <a href="#b2-4">2.4</a>.</div>
+    <div class="call nota"><span class="lab">Nota · clase y bloques</span>La clase rotula la definición de Capote y Villar como «del SNIS»; 2.2 la atribuye sólo a ellos (no se confirmó a qué SNIS refiere). La clase fecha a Terris, pero las fuentes del curso no coinciden: va sin año.</div>
+
+    <div class="call warn"><span class="lab">Trampas</span>Para Max-Neef lo que varía con la cultura son los satisfactores, <b>no</b> las necesidades. La crítica a la OMS no es que «no incluye lo social»: lo incluye; el problema es que es ideal, estática y no operacionalizable. El dualismo cartesiano explica la separación entre salud mental y física, no la teoría humoral. En Leavell y Clark no hay período «postpatogénico». Bloques largos: <a href="#b2-1">2.1</a>, <a href="#b2-2">2.2</a>, <a href="#b2-3">2.3</a>, <a href="#b2-4">2.4</a>.</div>
 
     <div class="desarrollo">
-      <h4>Pregunta probable</h4>
+      <h4>Preguntas probables</h4>
       <details class="preg dev"><summary><span class="n">1</span>Analice críticamente la definición de salud de la OMS y compárela con otras definiciones trabajadas en el curso.</summary>
         <div class="ans">
           <p>La definición de la Constitución de la OMS (salud como completo bienestar físico, mental y social, y no sólo ausencia de afecciones) fue innovadora: define en positivo y suma lo mental y lo social a lo somático, superando la definición negativa de Leriche («el silencio de los órganos»). Pero recibe críticas: equipara salud y bienestar, es un ideal inalcanzable, no se puede medir, es estática (el «completo» no admite conflictos ni desequilibrios) y es puramente subjetiva.</p>
           <p>Las definiciones posteriores van corrigiendo esos puntos. Terris quita «completo» y agrega la capacidad de funcionar. Ferrara piensa la salud como enfrentamiento y resolución de conflictos. Capote y Villar la ven como categoría biológica y social, condicionada por el modo de producción y el momento histórico. Saforcada la define como un proceso complejo de interacción entre personas y ambientes. El recorrido va de un estado individual a un proceso social, histórico y relativo, que además es un derecho.</p>
           <p class="clave">Evalúa: separar lo innovador de lo criticable y mostrar la dirección del cambio. Error típico: listar definiciones sin compararlas.</p>
+        </div>
+      </details>
+      <details class="preg dev"><summary><span class="n">2</span>Según De Lellis (2010), ¿por qué la transición epidemiológica exige políticas públicas saludables y otra formación del psicólogo? Relaciónelo con los enfoques individual y colectivo que describe Morales Calatayud (2009).</summary>
+        <div class="ans">
+          <p>Morales Calatayud distingue dos enfoques. El <b>individual</b> busca una causa biológica («una causa, un efecto, un tratamiento»); según la clase, permitió controlar las infectocontagiosas. El <b>colectivo</b> mira las condiciones de vida y la multicausalidad.</p>
+          <p>De Lellis explica por qué eso ya no alcanza. Con la <b>transición epidemiológica</b> predominan las patologías degenerativas, ligadas a estilos de vida, autocuidado y exposición prolongada al ambiente. Se suman problemas como el consumo de sustancias, las violencias, las lesiones de tránsito y el envejecimiento. Ninguno tiene causa única ni se resuelve en el consultorio: el enfoque individual no alcanza. Propone <b>políticas públicas saludables</b>, intersectoriales y que intervienen en el ambiente, donde la psicología aporta su potencial salutogénico. Pero la <b>formación</b> sigue siendo cartesiana y hospitalocéntrica, y hay que reorientarla hacia la APS y la epidemiología.</p>
+          <p class="clave">Evalúa: explicar la transición y su consecuencia (problemas sin causa única) y unirla con los dos enfoques. Error típico: reducir las políticas públicas saludables al sector salud o a campañas que enseñan hábitos.</p>
         </div>
       </details>
     </div>
@@ -11385,15 +11451,41 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 3</div>
     <h3>Dónde vivís, cuánto ganás y qué lugar ocupás también te enferman</h3>
-    <p class="narrow" style="padding:0;margin-left:0">La clase abre con un ejemplo de Londres: entre dos barrios a 11,4 km y 15 minutos de transporte público, la esperanza de vida difiere 5,8 años en los hombres y 3,2 en las mujeres. Es el <b>gradiente social</b>: a peor situación socioeconómica, peor salud. Y pregunta: ¿pasa entre departamentos o entre barrios de Uruguay?</p>
+    <p class="narrow" style="padding:0;margin-left:0">La clase abre con el ejemplo de una ciudad: entre dos barrios a 11,4 km y 15 minutos de transporte público, la esperanza de vida difiere 5,8 años en los hombres y 3,2 en las mujeres. Es el <b>gradiente social</b>: a peor situación socioeconómica, peor salud. Y pregunta: ¿pasa entre departamentos o entre barrios de Uruguay? La Unidad 2 dejó la salud como construcción social; esta unidad pregunta qué la produce y por qué está tan desigualmente repartida. Textos: Castro (2013), De Lellis, Interlandi y Martino (2015, el mismo de 2.2), Macri, Vignolo y Sosa Abella (2009), Santana (2012), Otero y Zunzunegui (sin año) y la CDSS (2008).</p>
 
-    <div class="rgrid">
-      <div class="card"><span class="y">OMS · 2008</span><h5>Qué son los DSS</h5><p>Las condiciones en que las personas <b>nacen, crecen, viven, trabajan y envejecen</b>, configuradas por fuerzas económicas, sociales y políticas que operan a nivel global, nacional y local. Son consecuencia de políticas insuficientes, acuerdos económicos injustos y mala gestión política. Por eso el sector salud solo no alcanza: hace falta <b>intersectorialidad</b>.</p></div>
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">De Lellis, Interlandi y Martino (2015)</td><td>Historia de la salud pública y modelos causales que desembocan en los DSS.</td><td><a href="#b3-2">3.2</a></td></tr>
+        <tr><td class="n">Villermé (1826) · Chadwick (1843)</td><td>Mortalidad según condiciones de trabajo y según <b>clase social</b>.</td><td>clase · <a href="#b3-2">3.2</a></td></tr>
+        <tr><td class="n">Whitehead (1992)</td><td><b>Inequidad</b>: diferencias de salud evitables, injustas e innecesarias.</td><td><a href="#b3-2">3.2</a></td></tr>
+        <tr><td class="n">Lalonde (1974) · Restrepo y Málaga (2001)</td><td><b>Cuatro campos</b>; el sistema sanitario pesa poco. Crítica: responsabiliza a la persona.</td><td><a href="#b3-3">3.3</a> · clase</td></tr>
+        <tr><td class="n">Vázquez (2008)</td><td>Determinantes: factores que interactúan en distintos <b>niveles de organización</b>.</td><td><a href="#b3-3">3.3</a></td></tr>
+        <tr><td class="n">Macri, Vignolo y Sosa Abella (2009)</td><td>Lalonde y sus críticos: <b>Buck</b>, la medicina social, Castellanos.</td><td><a href="#b3-3">3.3</a></td></tr>
+        <tr><td class="n">Buck (1986)</td><td>El <b>entorno</b> es el campo más importante.</td><td><a href="#b3-3">3.3</a></td></tr>
+        <tr><td class="n">Castro (2013)</td><td><b>Cuatro niveles</b> interconectados; aislar los estilos de vida culpabiliza.</td><td><a href="#b3-1">3.1</a></td></tr>
+        <tr><td class="n">OMS (1998)</td><td>DSS como <b>suma</b> de factores.</td><td><a href="#b3-2">3.2</a></td></tr>
+        <tr><td class="n">Solar e Irwin (2007)</td><td>Elementos de la estructura social que condicionan la <b>posición</b>.</td><td>clase</td></tr>
+        <tr><td class="n">OMS, CDSS (2008)</td><td>Condiciones en que se nace, vive y envejece; <b>tres principios de acción</b>.</td><td><a href="#b3-6">3.6</a></td></tr>
+        <tr><td class="n">Otero y Zunzunegui (s/f)</td><td>La <b>posición social</b> es el determinante central, también del acceso a la atención.</td><td><a href="#b3-5">3.5</a></td></tr>
+        <tr><td class="n">Santana (2012)</td><td>El <b>trabajo</b> reparte riqueza, poder y daño.</td><td><a href="#b3-4">3.4</a></td></tr>
+        <tr><td class="n">Frenk y colaboradores (1991)</td><td>Causa y efecto múltiples; las <b>causas de las causas</b>.</td><td>clase</td></tr>
+        <tr><td class="n">Dahlgren y Whitehead</td><td><b>Anillos concéntricos</b> de influencia.</td><td>clase</td></tr>
+        <tr><td class="n">Castellanos</td><td>Niveles <b>general, particular y singular</b>.</td><td><a href="#b3-3">3.3</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rgrid" style="margin-top:18px">
+      <div class="card"><span class="y">Historia · De Lellis et al. · 2015</span><h5>Cómo se llegó a ver lo social</h5><p>Revolución industrial y migración a las ciudades; Villermé (1826) relaciona mortalidad y condiciones de trabajo; Chadwick (1843) compara la mortalidad infantil por clase social; «el rico y el pobre tienen enfermedades peculiares» (Frank). Nace la <b>medicina social</b>: para Virchow, la medicina es una ciencia social. Dubos y McKeown: la salud mejoró por las condiciones de vida. Informe Dawson (1920), base del servicio nacional inglés (1948). El cierre es ético: para Whitehead (1992), la <b>inequidad</b> son las diferencias evitables, injustas e innecesarias.</p></div>
+      <div class="card"><span class="y">Lalonde · 1974</span><h5>Cuatro campos y su crítica</h5><p>Ministro de salud de Canadá: el primer estadista que reconoce que lo biomédico no es lo principal. Estilo de vida 43 %, biología humana 27 %, entorno 19 %, sistema sanitario 11 %. Conclusión: no gastar más en tecnología, sino mejorar las condiciones de vida. Impulsa la «nueva salud pública», Alma-Ata y Ottawa. Crítica (Restrepo y Málaga): <b>traslada la responsabilidad a la persona</b>, porque el estilo de vida aparece como elección individual.</p></div>
+      <div class="card"><span class="y">Macri, Vignolo y Sosa Abella · 2009</span><h5>Los críticos de Lalonde</h5><p>Leen a Lalonde con la definición de <b>Vázquez</b> (2008): factores que interactúan en distintos niveles de organización. <b>Buck</b> (1986): el entorno es lo más importante, porque si falla, fallan los otros campos. La <b>medicina social latinoamericana</b> (años 70) toma el concepto de clase social: el riesgo se origina en la estructura social y los modos de producción.</p></div>
+      <div class="card"><span class="y">Castro · 2013</span><h5>Cuatro niveles</h5><p>Sociólogo. 1) Capitalismo y calentamiento global. 2) Clase, género y etnia, base de las desigualdades. 3) Intermedios: trabajo, apoyo social, accesibilidad. 4) Estilos de vida. Separados de los modos de vida colectivos, los estilos tienen un <b>efecto ideológico</b>: culpabilizan al individuo y desresponsabilizan a lo social.</p></div>
       <div class="card"><span class="y">Comparar</span><h5>OMS 1998 frente a OMS 2008</h5><p>En 1998: «conjunto de factores personales, sociales, económicos y ambientales». La clase señala que sigue siendo una <b>sumatoria de causas</b>. En 2008 aparecen las fuerzas que distribuyen esas condiciones. Solar e Irwin (2007): elementos de la estructura social que condicionan la posición de las personas y, con ella, la distribución de los problemas de salud.</p></div>
-      <div class="card"><span class="y">Marco de la CDSS</span><h5>Estructurales, intermedios y ejes</h5><p><b>Estructurales</b>: el contexto socioeconómico y político que distribuye poder y recursos de forma desigual. <b>Intermedios</b>: condiciones de vida y trabajo (empleo, vivienda, transporte, factores psicosociales). <b>Ejes de inequidad</b>: clase social, género, etnia, edad. Las inequidades son históricas, sistemáticas y <b>evitables</b>.</p></div>
-      <div class="card"><span class="y">CDSS · 2008</span><h5>Tres recomendaciones</h5><p>1) Mejorar las condiciones de vida (primera infancia, educación, empleo, protección social, entorno, atención universal). 2) Luchar contra la distribución desigual del poder, el dinero y los recursos (Estado, financiamiento progresivo, género, gobernanza). 3) Medir el problema, analizarlo y evaluar las intervenciones.</p></div>
-      <div class="card"><span class="y">Lalonde · 1974</span><h5>Cuatro campos y su crítica</h5><p>Estilo de vida 43 %, biología humana 27 %, entorno 19 %, sistema sanitario 11 %. Muestra lo relativo del peso de la atención médica e impulsa la «nueva salud pública», Alma-Ata y Ottawa. Crítica (Restrepo y Málaga): <b>traslada la responsabilidad a la persona</b>, porque el estilo de vida aparece como elección individual.</p></div>
-      <div class="card"><span class="y">Historia · De Lellis et al.</span><h5>Cómo se llegó a ver lo social</h5><p>Revolución industrial y migración a las ciudades; Villermé (1826) relaciona mortalidad y condiciones de trabajo; Chadwick (1843) compara la mortalidad infantil por clase social; «el rico y el pobre tienen enfermedades peculiares» (Frank). Dubos y McKeown: la salud mejoró por las condiciones de vida. Informe Dawson (1920), base del servicio nacional inglés (1948).</p></div>
+      <div class="card"><span class="y">OMS · 2008</span><h5>Qué son los DSS</h5><p>Las condiciones en que las personas <b>nacen, crecen, viven, trabajan y envejecen</b>, configuradas por fuerzas económicas, sociales y políticas que operan a nivel global, nacional y local. Son consecuencia de políticas insuficientes, acuerdos económicos injustos y mala gestión política. Por eso el sector salud solo no alcanza: hace falta <b>intersectorialidad</b>.</p></div>
+      <div class="card"><span class="y">Marco de la CDSS · Otero y Zunzunegui</span><h5>Estructurales, intermedios y ejes</h5><p><b>Estructurales</b>: el contexto socioeconómico y político que distribuye poder y recursos de forma desigual, y la <b>posición social</b> que resulta. <b>Intermedios</b>: condiciones de vida y trabajo, contexto psicosocial, cohesión social, estilos de vida, biología y sistema sanitario. <b>Ejes de inequidad</b>: clase social, género, etnia, edad. Las inequidades son históricas, sistemáticas y <b>evitables</b>. Otero y Zunzunegui: aun con cobertura universal, el acceso es desigual.</p></div>
+      <div class="card"><span class="y">CDSS · 2008</span><h5>Tres recomendaciones</h5><p>La Comisión, creada en 2005, pide subsanar las desigualdades <b>en una generación</b>. 1) Mejorar las condiciones de vida (primera infancia, educación, empleo, protección social, entorno, atención universal). 2) Luchar contra la distribución desigual del poder, el dinero y los recursos (Estado, financiamiento progresivo, género, gobernanza). 3) Medir el problema, analizarlo y evaluar las intervenciones.</p></div>
+      <div class="card"><span class="y">Santana · 2012</span><h5>El trabajo enferma desigual</h5><p>El trabajo no es un riesgo más: es una relación social que reparte riqueza y poder. Las enfermedades y lesiones laborales cuestan cerca del 4 % del PIB en países desarrollados y hasta 11 % en países pobres. Precariedad, discriminación y un sistema de salud <b>dual</b> (formales protegidos, informales no) concentran el daño. Sin <b>trabajo digno</b> no hay equidad en salud.</p></div>
     </div>
 
     <div class="tablewrap" style="margin-top:18px"><table class="mapa rap">
@@ -11407,18 +11499,25 @@ footer p{max-width:720px;margin:.6em auto}
       </tbody>
     </table></div>
 
-    <div class="call nota"><span class="lab">Nota · clase y bloques</span>La clase llama «individual (micro)» al tercer nivel de Castellanos; los bloques lo llaman «singular». Es lo mismo. La clase nombra el modelo de Frenk y el de Dahlgren y Whitehead, que en los bloques sólo aparecen de paso (ver <a href="#b3-2">3.2</a> y <a href="#b3-3">3.3</a>). Las cifras de Lalonde se citan como en la clase, aunque su autoría exacta está discutida (nota en 3.3).</div>
+    <div class="call nota"><span class="lab">Nota · clase y bloques</span>La clase llama «individual (micro)» al tercer nivel de Castellanos; los bloques lo llaman «singular». Es lo mismo. La clase nombra el modelo de Frenk y el de Dahlgren y Whitehead, que en los bloques casi no aparecen: Dahlgren y Whitehead solo en una nota de <a href="#b3-2">3.2</a>, y Frenk no figura. Las cifras de Lalonde se citan como en la clase, aunque su autoría exacta está discutida (nota en 3.3). Fechas: Dahlgren y Whitehead, 1992 en la clase y 1991 en 3.2; Castellanos, 1998 en la clase y sin año en 3.3. «Elementos de la estructura social…» es de Solar e Irwin (2007) en la clase y de Álvarez en 3.2; «nacen, crecen, viven…» es OMS 2008 en la clase y OMS 2009 en 3.2.</div>
 
     <div class="call warn"><span class="lab">Trampas</span>Determinantes sociales no es lo mismo que «factores de riesgo» sumados: la idea es que hay una estructura que distribuye los riesgos. Lalonde no es un autor de la determinación social: su modelo es el que se critica por individualista. Estilo de vida no es pura elección: está condicionado por las condiciones de vida. Bloques largos: <a href="#b3-1">3.1</a> a <a href="#b3-6">3.6</a>.</div>
 
     <div class="desarrollo">
-      <h4>Pregunta probable</h4>
+      <h4>Preguntas probables</h4>
       <details class="preg dev"><summary><span class="n">1</span>Compare el modelo de Lalonde con el enfoque de los determinantes sociales de la salud. ¿Qué cambia en la forma de intervenir?</summary>
         <div class="ans">
           <p>Lalonde (1974) ordena los determinantes en cuatro campos (biología, entorno, estilo de vida y sistema sanitario) y muestra que el sistema sanitario pesa poco frente al estilo de vida. Eso desplaza el foco fuera del hospital, pero lo deposita en las conductas individuales: si el estilo de vida es lo que más pesa, la salud queda como responsabilidad de cada persona. Es la crítica de Restrepo y Málaga.</p>
           <p>El enfoque de los DSS (CDSS, 2008) pregunta por qué los estilos de vida y las exposiciones se distribuyen de forma desigual. Distingue determinantes estructurales (poder, ingresos, clase, género, etnia) e intermedios (vivienda, trabajo, servicios) y habla de inequidades evitables. Castellanos lo ordena en niveles general, particular y singular: la conducta individual existe, pero condicionada por las condiciones de vida del grupo y por el modo de vida de la sociedad.</p>
           <p>Cambia la intervención: de campañas de cambio de conducta a políticas intersectoriales sobre las condiciones de vida, sin abandonar el trabajo con las personas.</p>
           <p class="clave">Evalúa: mostrar el desplazamiento de la culpa individual a la estructura social. Error típico: presentar a Lalonde como si ya fuera el enfoque de DSS.</p>
+        </div>
+      </details>
+      <details class="preg dev"><summary><span class="n">2</span>¿Cómo se pasó de buscar «la causa» de una enfermedad a hablar de determinantes sociales? Recorra los modelos de causalidad y compare las definiciones de DSS de la OMS de 1998 y 2008.</summary>
+        <div class="ans">
+          <p>De Lellis, Interlandi y Martino ordenan los modelos. El de <b>causa simple y efecto simple</b> es el biomédico: un agente, una enfermedad, y controlar el agente. La <b>tríada ecológica</b> (causa múltiple, efecto simple) suma al huésped y al ambiente, pero sigue siendo una cadena y deja lo social en una «caja negra». El de <b>causa y efecto múltiples</b> (Frenk y colaboradores, vía Vázquez) piensa la enfermedad como hecho poblacional con niveles jerárquicos: las «causas de las causas».</p>
+          <p>Las dos definiciones de la OMS muestran el mismo giro. En 1998 los DSS son un «conjunto de factores personales, sociales, económicos y ambientales»: todavía una suma de causas. En 2008, con la CDSS, son las condiciones en que las personas nacen, crecen, viven, trabajan y envejecen, <b>configuradas</b> por fuerzas económicas, sociales y políticas. Por eso la respuesta es intersectorial y la desigualdad evitable se llama inequidad (Whitehead).</p>
+          <p class="clave">Evalúa: mostrar qué límite de cada modelo supera el siguiente y por qué la definición de 2008 no es una suma. Error típico: presentar la tríada ecológica como un modelo de determinación social.</p>
         </div>
       </details>
     </div>
@@ -11430,12 +11529,31 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 4</div>
     <h3>Todo modelo de atención esconde una idea de salud, de sujeto y de quién decide</h3>
+    <p class="narrow" style="padding:0;margin-left:0">La Unidad 3 preguntó qué produce la salud; esta unidad pregunta cómo se organiza la respuesta. Un modelo de atención no es neutro: expresa un paradigma que se impuso sobre otros. Por eso la clase empieza con Kuhn y Bourdieu y sigue con el modelo médico hegemónico de <b>Menéndez (1985)</b>, los dos paradigmas de <b>Saforcada (1999)</b> y su aplicación a la psicología (<b>De Lellis, Saforcada y Mozobancyk, 2010</b>), el cambio en salud mental (<b>De Lellis, 2015</b>) y un modelo concreto (<b>OPS, 2021</b>; <b>Gafas, Herrera y Bonilla, 2017</b>). Ojo con las fechas: Kuhn se cita como 1971, que es la traducción (el original es de 1962); la frase de Menéndez sobre la APS es de un texto de 1998, no del de 1985.</p>
 
-    <div class="rgrid">
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Kuhn (1971)</td><td><b>Paradigma</b>: supuestos compartidos por una comunidad científica; cambia por rupturas.</td><td><a href="#b4-2">4.2</a></td></tr>
+        <tr><td class="n">Bourdieu</td><td><b>Campo</b>: actores con distintos capitales que pugnan por la hegemonía.</td><td><a href="#b4-2">4.2</a></td></tr>
+        <tr><td class="n">Capra</td><td>Paradigma como cultura; pensamiento <b>asertivo</b> e <b>integrativo</b>.</td><td><a href="#b4-3">4.3</a></td></tr>
+        <tr><td class="n">Menéndez (1985)</td><td><b>Modelo médico hegemónico</b>: rasgos estructurales y funciones además de curar.</td><td><a href="#b4-1">4.1</a></td></tr>
+        <tr><td class="n">Menéndez (1998)</td><td>La APS termina reducida a «<b>atención primaria médica</b>».</td><td>clase</td></tr>
+        <tr><td class="n">Saforcada (1999)</td><td>Dos paradigmas excluyentes: <b>individual-restrictivo</b> y <b>social-expansivo</b>.</td><td><a href="#b4-5">4.5</a></td></tr>
+        <tr><td class="n">De Lellis, Saforcada y Mozobancyk (2010)</td><td>La psicología asimiló el modelo clínico: <b>cuatro situaciones esterilizantes</b>.</td><td><a href="#b4-3">4.3</a></td></tr>
+        <tr><td class="n">De Lellis (2015)</td><td>Salud mental: de lo <b>asistencialista-tutelar</b> a lo integral.</td><td><a href="#b4-2">4.2</a></td></tr>
+        <tr><td class="n">OPS (2021)</td><td><b>Modelo de atención integral</b>: persona, familia y comunidad, curso de vida, APS.</td><td><a href="#b4-4">4.4</a></td></tr>
+        <tr><td class="n">Gafas, Herrera y Bonilla (2017)</td><td>En el primer nivel el modelo se implementó <b>en parte</b>.</td><td><a href="#b4-4">4.4</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rgrid" style="margin-top:18px">
       <div class="card"><span class="y">Salud y sociedad</span><h5>Tres sistemas</h5><p>Toda sociedad tiene un sistema de <b>producción</b> de la salud-enfermedad, un sistema de <b>atención</b> (las prestaciones) y unas <b>prácticas sociales</b> de salud.</p></div>
-      <div class="card"><span class="y">Kuhn · Bourdieu</span><h5>Paradigma y campo</h5><p>Paradigma (Kuhn): supuestos compartidos por la comunidad científica en un momento histórico, que orientan la ciencia. Bourdieu agrega el <b>conflicto</b>: la hegemonía de un paradigma se explica también por los intereses de los actores, las tensiones económicas, políticas y simbólicas y las determinaciones sociales externas.</p></div>
+      <div class="card"><span class="y">Kuhn · Bourdieu · Capra</span><h5>Paradigma y campo</h5><p>Paradigma (Kuhn): supuestos compartidos por la comunidad científica en un momento histórico, que orientan la ciencia. Los paradigmas no se suman: se <b>sustituyen por rupturas</b>. Bourdieu agrega el <b>conflicto</b>: la hegemonía de un paradigma se explica también por los intereses de los actores, las tensiones económicas, políticas y simbólicas y las determinaciones sociales externas. Capra le suma la dimensión <b>cultural</b>: valores y percepciones de una comunidad.</p></div>
       <div class="card"><span class="y">Definición</span><h5>¿Qué es un modelo de atención?</h5><p>Un constructo que organiza de forma sistemática prácticas y prestaciones en función de un paradigma, con cierto consenso social. Asigna funciones, regula relaciones, define políticas y recursos. Contiene una concepción de salud, de derechos, de si la salud es derecho o mercancía, de enfoque individual o social y del papel del Estado.</p></div>
       <div class="card"><span class="y">Para analizar un modelo</span><h5>Dimensiones</h5><p>Lugar de los actores (técnicos, usuarios, comunidad), derechos del usuario, organización de niveles, accesibilidad, relación con los saberes populares, calidad y calidez, financiamiento (bolsillo, prepago, solidario), relación entre capacidad de pago y prestaciones, formación de recursos humanos, valores éticos.</p></div>
+      <div class="card"><span class="y">Menéndez · 1985</span><h5>Quién habla y por qué</h5><p>Antropólogo argentino que trabajó en México. Escribe cuando el modelo dominante muestra sus límites de costos y eficacia. «Hegemónico» no quiere decir único ni malo: quiere decir que se impuso y se ve como la forma natural de atender. Su ejemplo: las <b>cesáreas</b>. También critica a la antropología médica, que miró lo «tradicional» y dejó de lado el perfil epidemiológico.</p></div>
     </div>
 
     <div class="tablewrap" style="margin-top:18px"><table class="mapa rap">
@@ -11460,20 +11578,30 @@ footer p{max-width:720px;margin:.6em auto}
     </table></div>
 
     <div class="rgrid" style="margin-top:18px">
-      <div class="card"><span class="y">Saforcada, De Lellis y Mozobancyk · 2010</span><h5>Qué le hizo el modelo clínico a la psicología</h5><p>Mirar y actuar sólo sobre el daño; reducirse a la «salud mental» (dualismo cartesiano implícito); tratar a personas y familias como sistemas cerrados; aislar el ejercicio profesional.</p></div>
-      <div class="card"><span class="y">De Lellis · 2015</span><h5>Dos paradigmas en salud mental</h5><p><b>Asistencialista-tutelar</b>: incapacidad presunta y tutela, internaciones poco controladas, criterio de peligrosidad, institucionalización prolongada, beneficencia, hegemonía médica. <b>Integral</b>: presunción de capacidad y apoyos, internación por riesgo y controlada, desinstitucionalización y redes, derechos y equidad, interdisciplina.</p></div>
-      <div class="card"><span class="y">OPS 2021 · Gafas et al. 2017</span><h5>Modelo de atención integral</h5><p>Persona, familia y comunidad; curso de vida; APS; redes integradas para reducir segmentación y fragmentación. En el primer nivel de Riobamba (Ecuador) se implementó en parte: mejoró accesibilidad y organización, pero siguen las esperas y la falta de recursos; satisfacción alta en el trato y baja en rapidez.</p></div>
+      <div class="card"><span class="y">Saforcada · 1999</span><h5>Dos líneas en la historia</h5><p>Psicólogo argentino, impulsor de la psicología sanitaria desde los 70. En su historia ve dos líneas: la <b>clínica</b> (fines del s. XV a fines del XVII), centrada en la enfermedad del individuo aislado, y la <b>social</b> (desde el s. XVII), que da origen a la salud pública: salud como derecho, mirada poblacional, «salubrista más que sanitarista». Los paradigmas son <b>excluyentes</b>. Propone una psicología ecológico-sistémica.</p></div>
+      <div class="card"><span class="y">De Lellis, Saforcada y Mozobancyk · 2010</span><h5>Qué le hizo el modelo clínico a la psicología</h5><p>Mirar y actuar sólo sobre el daño; reducirse a la «salud mental» (dualismo cartesiano implícito); tratar a personas y familias como sistemas cerrados; aislar el ejercicio profesional. Lo explican en dos planos: el <b>distal</b>, un pensamiento desequilibrado hacia lo asertivo (Capra), sostiene el <b>proximal</b>, la hegemonía del individual-restrictivo. Los paradigmas de Capra son complementarios; los de Saforcada, no. Piden una revolución kuhniana en la formación.</p></div>
+      <div class="card"><span class="y">De Lellis · 2015</span><h5>Dos paradigmas en salud mental</h5><p>Desde la Ilustración la «locura» se trata en <b>asilos</b> y la psiquiatría gana la hegemonía para definir lo patológico. <b>Asistencialista-tutelar</b>: incapacidad presunta y tutela, internaciones poco controladas, criterio de peligrosidad, institucionalización prolongada, beneficencia, hegemonía médica. <b>Integral</b>: presunción de capacidad y apoyos, internación por riesgo y controlada, desinstitucionalización y redes, derechos y equidad, interdisciplina. Cerrar el monovalente no alcanza si sobreviven las ideas que lo sostenían.</p></div>
+      <div class="card"><span class="y">OPS 2021 · Gafas et al. 2017</span><h5>Modelo de atención integral</h5><p>Persona, familia y comunidad; curso de vida; APS; redes integradas para reducir segmentación y fragmentación; «que nadie se quede atrás». Gafas y colaboradores parten de que los lineamientos de Alma-Ata no se cumplieron. En el primer nivel de Riobamba (Ecuador) el modelo se implementó en parte: mejoró accesibilidad y organización, pero siguen las esperas y la falta de recursos; satisfacción alta en el trato y baja en rapidez.</p></div>
     </div>
 
-    <div class="call warn"><span class="lab">Trampas</span>Para Menéndez el MMH no es «la mala praxis de algunos médicos»: son rasgos estructurales del modelo. La APS no es en sí misma la alternativa: puede ser absorbida como atención primaria médica. En salud mental, el criterio de internación pasa de <b>peligrosidad</b> a <b>riesgo</b>. Bloques largos: <a href="#b4-1">4.1</a> a <a href="#b4-5">4.5</a>.</div>
+    <div class="call nota"><span class="lab">Nota · clase y bloques</span>La clase atribuye los cuatro efectos del modelo clínico sobre la psicología a De Lellis, Saforcada y Mozobancyk (2010); 4.5 los presenta también en Saforcada (1999), y 4.3 los llama «situaciones esterilizantes». Es la misma idea en dos textos. La clase fecha la frase de Menéndez sobre la APS en 1998; 4.1 la trae en una Anticipación fechada en 1988.</div>
+
+    <div class="call warn"><span class="lab">Trampas</span>Para Menéndez el MMH no es «la mala praxis de algunos médicos»: son rasgos estructurales del modelo. La APS no es en sí misma la alternativa: puede ser absorbida como atención primaria médica. En salud mental, el criterio de internación pasa de <b>peligrosidad</b> a <b>riesgo</b>. El individual-restrictivo no es sólo biológico: una psicología que toma al individuo aislado también lo es. Bloques largos: <a href="#b4-1">4.1</a> a <a href="#b4-5">4.5</a>.</div>
 
     <div class="desarrollo">
-      <h4>Pregunta probable</h4>
+      <h4>Preguntas probables</h4>
       <details class="preg dev"><summary><span class="n">1</span>Caracterice el modelo médico hegemónico y explique qué consecuencias tuvo para la práctica de la psicología.</summary>
         <div class="ans">
           <p>Menéndez (1985) llama modelo médico hegemónico al conjunto de saberes y prácticas de la medicina científica que se impuso como única forma legítima de atender. Sus rasgos estructurales son el biologismo, la ahistoricidad, la asocialidad, el individualismo, la orientación curativa y hospitalocéntrica, la relación asimétrica y la participación subordinada del paciente, la mercantilización y la exclusión de otros saberes. Además de curar, cumple funciones de control, normalización, legitimación y reproducción social. Su crisis se ve en el aumento de costos y medicalización sin aumento de eficacia.</p>
-          <p>Saforcada lo ubica en la línea individual-restrictiva. Para la psicología, adoptar ese modelo significó (Saforcada, De Lellis y Mozobancyk) actuar sólo sobre el daño, encerrarse en la «salud mental» como si fuera separable de la salud, tratar al individuo y la familia como sistemas cerrados y trabajar aislada. La alternativa es un paradigma social-expansivo: promoción de lo sano, participación de la comunidad, trabajo en equipo y en el primer nivel.</p>
+          <p>Se parece al paradigma individual-restrictivo de Saforcada, aunque son análisis distintos. Para la psicología, adoptar ese modelo significó (De Lellis, Saforcada y Mozobancyk) actuar sólo sobre el daño, encerrarse en la «salud mental» como si fuera separable de la salud, tratar al individuo y la familia como sistemas cerrados y trabajar aislada. La alternativa es un paradigma social-expansivo: promoción de lo sano, participación de la comunidad, trabajo en equipo y en el primer nivel.</p>
           <p class="clave">Evalúa: rasgos más funciones más consecuencias para la psicología. Error típico: quedarse en la lista de rasgos.</p>
+        </div>
+      </details>
+      <details class="preg dev"><summary><span class="n">2</span>¿Son lo mismo el modelo médico hegemónico de Menéndez y el paradigma individual-restrictivo de Saforcada? Compárelos, junto con la alternativa que propone cada autor.</summary>
+        <div class="ans">
+          <p>Se parecen, y por eso se los confunde. Los dos describen una atención centrada en la enfermedad, en el individuo aislado y en la clínica, con el paciente en un lugar pasivo. Pero vienen de lugares distintos. <b>Menéndez</b> hace un análisis antropológico de un <b>modelo de atención</b>: sus rasgos estructurales y, sobre todo, sus funciones sociales (control, normalización, legitimación, reproducción). <b>Saforcada</b> analiza dos <b>paradigmas</b> en la historia de la medicina y en las prácticas profesionales: el de la clínica y el de la medicina social.</p>
+          <p>Las alternativas también difieren. El <b>modelo antropológico alternativo</b> pone el acento en la diversidad cultural, los saberes populares y la familia, y Menéndez advierte que el MMH puede absorber las alternativas sin cambiar, como pasó con la APS. El <b>social-expansivo</b> pone el acento en la salud como derecho, la mirada poblacional y epidemiológica y la promoción; Saforcada sostiene que los dos paradigmas son excluyentes. Coinciden en la mirada sobre la comunidad.</p>
+          <p class="clave">Evalúa: señalar coincidencias y la diferencia de enfoque (modelo y funciones sociales frente a paradigmas). Error típico: tratarlos como sinónimos o atribuir a Saforcada las funciones de control social.</p>
         </div>
       </details>
     </div>
@@ -11485,12 +11613,31 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 5</div>
     <h3>De contar muertos a preguntar por qué ciertos grupos enferman más</h3>
+    <p class="narrow" style="padding:0;margin-left:0">La Unidad 3 dijo que la salud está socialmente determinada; esta unidad da la herramienta para saber de qué se enferma y de qué muere una población. Los autores se leen articulados: <b>López-Moreno, Garrido-Latorre y Hernández-Ávila (2000)</b> cuentan la historia de la epidemiología, <b>Alarcón (2009)</b> dice qué es y para qué sirve, y <b>Benia y colaboradores (2008)</b> y la <b>OPS</b> la aplican a Uruguay. Ojo: el informe de la OPS no tiene año (usa datos hasta 2018); McKeown aparece con su estudio de 1957, aunque la clase de la Unidad 3 lo cita con otra fecha.</p>
 
-    <div class="rgrid">
-      <div class="card"><span class="y">Definición</span><h5>Qué estudia</h5><p>La distribución de las enfermedades y sus causas en los grupos humanos. <b>Descriptiva</b>: el estado de salud según lugar, sexo, edad, nivel socioeconómico, etnia. <b>Analítica</b>: interpreta esa distribución en términos de causas. Almeida Filho (2008) la amplía: estudia el proceso salud-enfermedad en la sociedad y produce información para planificar y evaluar.</p></div>
-      <div class="card"><span class="y">Para qué sirve</span><h5>Tres usos que remarca la clase</h5><p>1) Estudiar los <b>determinantes</b> del proceso salud-enfermedad. 2) <b>Analizar la situación de salud</b> de una comunidad o un país, insumo para planificar y hacer políticas. 3) <b>Evaluar</b> programas, servicios, fármacos y tecnologías.</p></div>
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">López-Moreno, Garrido-Latorre y Hernández-Ávila (2000)</td><td>Distribución, frecuencia y determinantes de la salud poblacional; la historia en <b>etapas</b>.</td><td><a href="#b5-1">5.1</a></td></tr>
+        <tr><td class="n">Alarcón (2009)</td><td>Descriptiva y analítica; <b>cuatro usos</b>; enfoques biomédico, social e histórico.</td><td><a href="#b5-1">5.1</a></td></tr>
+        <tr><td class="n">Almeida Filho (2008)</td><td>Definición amplia: produce información para <b>planificar y evaluar</b>.</td><td>clase</td></tr>
+        <tr><td class="n">Snow (1849)</td><td>Ubica en el <b>agua</b> la fuente de una epidemia de cólera.</td><td>clase</td></tr>
+        <tr><td class="n">McKeown (1957)</td><td>La mortalidad bajó por las <b>condiciones de vida</b>, antes que por la medicina.</td><td><a href="#b5-1">5.1</a></td></tr>
+        <tr><td class="n">Diez Roux</td><td>¿Cuarta etapa?: genética y <b>resurgimiento</b> de la epidemiología social.</td><td><a href="#b5-1">5.1</a></td></tr>
+        <tr><td class="n">Breilh</td><td>Epidemiología crítica: general, particular, singular; <b>subsunción</b>.</td><td><a href="#b5-1">5.1</a></td></tr>
+        <tr><td class="n">Barradas</td><td>Modelos teóricos de la <b>epidemiología social</b>.</td><td>clase</td></tr>
+        <tr><td class="n">Benach, Vergara y Muntaner (2008)</td><td>Las diferencias entre clases superan a las del <b>tabaquismo</b>.</td><td>clase</td></tr>
+        <tr><td class="n">Benia y colaboradores (2008)</td><td>Uruguay <b>envejecido</b>: predominan las no transmisibles y los accidentes.</td><td><a href="#b5-2">5.2</a></td></tr>
+        <tr><td class="n">OPS (s/f)</td><td>Hacia 2050 hay que cambiar el <b>modelo de atención</b>.</td><td><a href="#b5-2">5.2</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rgrid" style="margin-top:18px">
+      <div class="card"><span class="y">López-Moreno et al. · Alarcón · Almeida Filho</span><h5>Qué estudia</h5><p>La distribución de las enfermedades y sus causas en los grupos humanos. <b>Descriptiva</b>: el estado de salud según lugar, sexo, edad, nivel socioeconómico, etnia. <b>Analítica</b>: interpreta esa distribución en términos de causas. Para López-Moreno y colaboradores estudia también las <b>respuestas sociales</b> organizadas. Para Alarcón, «problema de salud» es todo lo que pide acción sanitaria: entran la violencia y los accidentes. Almeida Filho (2008) la amplía: estudia el proceso salud-enfermedad en la sociedad y produce información para planificar y evaluar.</p></div>
+      <div class="card"><span class="y">Para qué sirve</span><h5>Tres usos que remarca la clase</h5><p>1) Estudiar los <b>determinantes</b> del proceso salud-enfermedad. 2) <b>Analizar la situación de salud</b> de una comunidad o un país, insumo para planificar y hacer políticas. 3) <b>Evaluar</b> programas, servicios, fármacos y tecnologías. Alarcón suma tres <b>enfoques</b>: biomédico (busca factores en quienes enferman), social (cómo está organizada la sociedad) e histórico (la población como organismo con historia).</p></div>
       <div class="card"><span class="y">Conceptos básicos</span><h5>Lo que no puede faltar</h5><p><b>Epidemia</b>: casos en exceso para un tiempo y lugar. <b>Endemia</b>: muchos casos, estables. <b>Pandemia</b>: epidemia mundial. <b>Riesgo</b>: probabilidad de un daño (hoy también en sentido positivo). <b>Factor de riesgo</b> y <b>factor de protección</b>. <b>Vulnerabilidad diferencial</b>. <b>Prevalencia</b>: casos existentes; <b>incidencia</b>: casos nuevos. Estudios: ecológicos, transversales, de cohorte, de casos y controles.</p></div>
-      <div class="card"><span class="y">Transiciones</span><h5>Demográfica y epidemiológica</h5><p>Demográfica: cambia la estructura por edad y sexo (pirámide de base ancha en poblaciones jóvenes, de base estrecha en poblaciones envejecidas). Epidemiológica: cambia qué enfermedades predominan. Uruguay hizo una transición temprana: en las defunciones, las infecciosas bajan de 23,6 % (1900) a 2,1 % (2000); las circulatorias suben de 10,3 % a 33,6 % y los tumores de 3,3 % a 24,7 %.</p></div>
+      <div class="card"><span class="y">Transiciones</span><h5>Demográfica y epidemiológica</h5><p>Demográfica: cambia la estructura por edad y sexo (pirámide de base ancha en poblaciones jóvenes, de base estrecha en poblaciones envejecidas). Epidemiológica: cambia qué enfermedades predominan. Uruguay hizo una transición temprana: en las defunciones, las infecciosas bajan de 23,6 % (1900) a 2,1 % (2000); las circulatorias suben de 10,3 % a 33,6 % y los tumores de 3,3 % a 24,7 %. Para la OPS, desde los 90 hay una <b>segunda transición demográfica</b>: fecundidad bajo el reemplazo y hogares más diversos.</p></div>
     </div>
 
     <div class="tablewrap" style="margin-top:18px"><table class="mapa rap">
@@ -11505,24 +11652,32 @@ footer p{max-width:720px;margin:.6em auto}
     </table></div>
 
     <div class="rgrid" style="margin-top:18px">
-      <div class="card"><span class="y">Epidemiología social</span><h5>Otra pregunta</h5><p>No pregunta por qué enferman los individuos sino <b>por qué ciertos problemas predominan en ciertas poblaciones</b>. Las condiciones de salud están determinadas socialmente; cuestiona la teoría del germen y el enfoque de riesgo, que meten lo social como un factor más. Antecedentes: Villermé, Virchow, Engels.</p></div>
+      <div class="card"><span class="y">Epidemiología social</span><h5>Otra pregunta</h5><p>No pregunta por qué enferman los individuos sino <b>por qué ciertos problemas predominan en ciertas poblaciones</b>. Las condiciones de salud están determinadas socialmente; cuestiona la teoría del germen y el enfoque de riesgo, que meten lo social como un factor más. Antecedentes: Villermé, Virchow, Engels. La clase cita los modelos que reúne <b>Barradas</b>: ecológico, capital social, curso de vida, producción social de la enfermedad y eco-social.</p></div>
       <div class="card"><span class="y">Causa frente a determinación</span><h5>La distinción clave</h5><p><b>Causas</b>: eventos aislables, ligados en una dirección a sus efectos, en relaciones necesarias; vienen de las ciencias naturales. <b>Determinación</b>: procesos no aislables, interdependientes, recursivos, contingentes (ni necesarios ni suficientes por sí mismos); consideran lo propio de la vida social.</p></div>
       <div class="card"><span class="y">Breilh</span><h5>Epidemiología crítica</h5><p>La salud se juega en lo <b>general</b> (modo de producción, modelo civilizatorio, poder), lo <b>particular</b> (modos de vida colectivos) y lo <b>singular</b> (estilos de vida, procesos corporales). <b>Subsunción</b>: lo general condiciona lo de abajo. <b>Autonomía relativa</b>: cada nivel tiene dinámica propia. Metabolismo sociedad-naturaleza.</p></div>
-      <div class="card"><span class="y">Desigualdades</span><h5>Un dato que impacta</h5><p>En el Reino Unido, los profesionales y directivos viven casi 10 años más que los trabajadores manuales. Las diferencias entre clases sociales extremas superan las que produce el tabaquismo, el factor de riesgo más estudiado del siglo XX.</p></div>
+      <div class="card"><span class="y">Benach, Vergara y Muntaner · 2008</span><h5>Un dato que impacta</h5><p>En el Reino Unido, los profesionales y directivos viven casi 10 años más que los trabajadores manuales. Las diferencias entre clases sociales extremas superan las que produce el tabaquismo, el factor de riesgo más estudiado del siglo XX.</p></div>
+      <div class="card"><span class="y">Benia y colaboradores · 2008 · OPS</span><h5>Uruguay hoy y hacia 2050</h5><p>Más esperanza de vida, menos natalidad: el <b>envejecimiento</b> es el fenómeno más notable. En los adultos la mayor demanda la generan las <b>no transmisibles</b> (también las mentales); en la infancia, todavía las transmisibles. Se muere primero por causas cardiovasculares, luego tumores y accidentes; entre 1 y 39 años predominan los accidentes, y el suicidio es la sexta causa de muerte en los varones. La OPS proyecta más cáncer y demencias, riesgo de reemergencia de transmisibles y concluye que un modelo <b>curativo y hospitalocéntrico</b> no alcanza: hacen falta promoción, prevención y primer nivel.</p></div>
     </div>
 
     <div class="call nota"><span class="lab">Nota · clase y bloques</span>La clase enumera tres usos de la epidemiología; Alarcón, en el bloque <a href="#b5-1">5.1</a>, enumera cuatro (separa planificación de análisis de situación). Si te preguntan «según Alarcón», usá los cuatro.</div>
 
-    <div class="call warn"><span class="lab">Trampas</span>Prevalencia mide casos existentes; incidencia, casos nuevos. El paradigma miasmático es de la primera etapa, el microbiano de la segunda. McKeown no dice que la medicina no sirva: dice que el descenso de la mortalidad empezó antes y se explica más por las condiciones de vida. La epidemiología social no es «la epidemiología de los factores sociales de riesgo». Bloques largos: <a href="#b5-1">5.1</a>, <a href="#b5-2">5.2</a>.</div>
+    <div class="call warn"><span class="lab">Trampas</span>Prevalencia mide casos existentes; incidencia, casos nuevos. El paradigma miasmático es de la primera etapa, el microbiano de la segunda. McKeown no dice que la medicina no sirva: dice que el descenso de la mortalidad empezó antes y se explica más por las condiciones de vida. La epidemiología social no es «la epidemiología de los factores sociales de riesgo». En Uruguay, de 1 a 39 años se muere más por accidentes que por tumores. Bloques largos: <a href="#b5-1">5.1</a>, <a href="#b5-2">5.2</a>.</div>
 
     <div class="desarrollo">
-      <h4>Pregunta probable</h4>
+      <h4>Preguntas probables</h4>
       <details class="preg dev"><summary><span class="n">1</span>Diferencie el enfoque de riesgo de la epidemiología social. ¿Qué aporta cada uno a la psicología de la salud?</summary>
         <div class="ans">
           <p>El enfoque de riesgo parte de que la salud-enfermedad no se distribuye al azar: compara atributos de los afectados con los del resto y busca <b>factores de riesgo</b> (atributos asociados a mayor probabilidad de enfermar) y de protección, para focalizar la prevención en grupos vulnerables. Lo social entra como un factor más en la cadena causal.</p>
           <p>La epidemiología social cambia la pregunta: no por qué enferma un individuo, sino por qué ciertos problemas predominan en ciertas poblaciones. Habla de <b>determinación</b>, no de causas aisladas, y con Breilh ordena lo general, lo particular y lo singular con subsunción y autonomía relativa.</p>
           <p>Para la psicología, el enfoque de riesgo da herramientas para detectar comportamientos y grupos de riesgo y planificar prevención. La epidemiología social obliga a no aislar la conducta de las condiciones de vida: pasar del caso individual al fenómeno colectivo y no culpabilizar a las personas por sus «estilos de vida».</p>
           <p class="clave">Evalúa: la diferencia entre causa y determinación. Error típico: decir que la epidemiología social «agrega factores sociales» al modelo de riesgo.</p>
+        </div>
+      </details>
+      <details class="preg dev"><summary><span class="n">2</span>¿Qué es la epidemiología y para qué sirve, según López-Moreno y colaboradores y Alarcón? Ilustre sus usos con lo que Benia y colaboradores y la OPS dicen de Uruguay.</summary>
+        <div class="ans">
+          <p>Para López-Moreno, Garrido-Latorre y Hernández-Ávila es la rama de la salud pública que estudia la <b>distribución, la frecuencia y los determinantes</b> de las condiciones de salud de las poblaciones, y también las respuestas sociales para atenderlas. Alarcón la caracteriza como disciplina práctica y aplicada, distingue la descriptiva de la analítica y le asigna cuatro <b>usos</b>: estudiar los determinantes, analizar la situación de salud, dar insumos para planificar y gestionar, y evaluar programas, servicios y tecnologías. Además, «problema de salud» es todo lo que pide acción sanitaria, no sólo la enfermedad.</p>
+          <p>Uruguay lo ilustra. Benia y colaboradores <b>analizan la situación de salud</b>: un país envejecido donde las no transmisibles generan la mayor demanda adulta y los accidentes son la primera causa de muerte entre 1 y 39 años. La OPS proyecta ese cuadro hacia 2050 para <b>planificar</b>: proyecta más cáncer y demencias hacia 2050 y concluye que hay que pasar de un modelo curativo y hospitalocéntrico a la promoción, la prevención y el primer nivel. Para la psicología, problemas como el suicidio, la violencia doméstica o el consumo de sustancias entran así en la agenda sanitaria.</p>
+          <p class="clave">Evalúa: definición, usos y al menos un uso aplicado a un caso concreto. Error típico: definirla como «la ciencia de las epidemias» o enumerar usos sin aplicarlos.</p>
         </div>
       </details>
     </div>
@@ -11534,12 +11689,38 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 6</div>
     <h3>La APS es una estrategia para todo el sistema, no un consultorio de barrio</h3>
+    <p class="narrow" style="padding:0;margin-left:0">Después de identificar los problemas de salud (unidad 5), la unidad pregunta cómo se organiza una sociedad para responderles. El recorrido va de la Declaración de <b>Alma-Ata</b> (1978) a la <b>APS renovada</b> (2007), pasa por los sistemas de salud, los niveles de atención y de prevención y la Carta de <b>Ottawa</b> (1986), y termina en Uruguay con la <b>Ley 18.211</b> y la salud de quienes trabajan en el sistema. Ojo con los organismos: Alma-Ata (1978) y Ottawa (1986) son de la OMS; la renovación (2007), de la OPS.</p>
 
-    <div class="rgrid">
-      <div class="card"><span class="y">Alma-Ata · 1978</span><h5>La definición</h5><p>Conferencia de OMS y UNICEF, meta «Salud para todos en el año 2000». La APS es la atención sanitaria <b>esencial</b>, basada en métodos y tecnologías prácticos, científicamente fundados y socialmente aceptables, al alcance de individuos, familias y comunidad, con su <b>plena participación</b> y a un costo que el país pueda sostener. Es el núcleo del sistema de salud y parte del desarrollo social y económico.</p></div>
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">OMS (1978)</td><td><b>Alma-Ata</b>: APS esencial, participativa, núcleo del sistema.</td><td><a href="#b6-1">6.1</a></td></tr>
+        <tr><td class="n">Benia, Macri y Berhier (2008)</td><td>«Primaria» es <b>primordial</b>: ni primer nivel ni medicina para pobres.</td><td><a href="#b6-3">6.3</a></td></tr>
+        <tr><td class="n">De Lellis y Berra (2015)</td><td>En los 80 y 90 la APS se deformó en <b>APS selectiva</b>.</td><td><a href="#b6-3">6.3</a></td></tr>
+        <tr><td class="n">OPS (2007)</td><td><b>Renovación</b>: la APS como lógica de todo el sistema, con la equidad como valor central.</td><td><a href="#b6-6">6.6</a></td></tr>
+        <tr><td class="n">OMS (2000)</td><td><b>Sistema de salud</b>: buena salud, capacidad de respuesta y financiamiento justo.</td><td>clase</td></tr>
+        <tr><td class="n">Saforcada (1999)</td><td><b>Sistema total de salud</b>: la salud se produce también fuera del sector, en el sistema popular.</td><td><a href="#b6-2">6.2</a></td></tr>
+        <tr><td class="n">Vignolo, Vacarezza, Álvarez y Sosa (2011)</td><td>Niveles de atención (recursos) y de prevención (acciones): <b>ejes que se cruzan</b>.</td><td><a href="#b6-4">6.4</a></td></tr>
+        <tr><td class="n">Sigerist (1946)</td><td>La salud se <b>promueve</b> con condiciones de vida decentes.</td><td><a href="#b6-5">6.5</a></td></tr>
+        <tr><td class="n">OMS (1986)</td><td><b>Ottawa</b>: promover es aumentar el control de las personas sobre su salud.</td><td><a href="#b6-5">6.5</a></td></tr>
+        <tr><td class="n">Buss (2008)</td><td>La promoción mira a toda la población y los determinantes; la prevención, <b>riesgos</b> de una enfermedad.</td><td><a href="#b6-5">6.5</a></td></tr>
+        <tr><td class="n">Restrepo y Málaga (2001)</td><td>Promoción y prevención comparten <b>objetivos</b> y se conectan en la educación y la participación.</td><td>clase</td></tr>
+        <tr><td class="n">Borrell (1996) · Kotter (1995)</td><td><b>Equipo</b>: funciones interdependientes que resuelven mejor que la suma de individuos.</td><td>clase</td></tr>
+        <tr><td class="n">Rebellato</td><td>El <b>conflicto</b> es inherente al equipo.</td><td>clase</td></tr>
+        <tr><td class="n">Ley 18.211 (2007) · Tomasina y León</td><td><b>SNIS</b>: tres cambios (gestión, financiamiento, atención); la APS como estrategia.</td><td><a href="#b6-7">6.7</a></td></tr>
+        <tr><td class="n">Tomasina (s/f)</td><td><b>Salud de los trabajadores de la salud</b>: el trabajo como determinante; CyMAT y burnout.</td><td><a href="#b6-8">6.8</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rgrid" style="margin-top:18px">
+      <div class="card"><span class="y">OMS · 1978</span><h5>Alma-Ata: la definición</h5><p>Conferencia de OMS y UNICEF, meta «Salud para todos en el año 2000». Responde a una mortalidad estancada, una atención fragmentada y cara. La APS es la atención sanitaria <b>esencial</b>, basada en métodos y tecnologías prácticos, científicamente fundados y socialmente aceptables, al alcance de individuos, familias y comunidad, con su <b>plena participación</b> y a un costo que el país pueda sostener. Es el <b>núcleo</b> del sistema de salud y parte del desarrollo social y económico. Parte de la salud como <b>derecho humano fundamental</b>.</p></div>
       <div class="card"><span class="y">Características</span><h5>Lo que la define</h5><p>Integralidad, interdisciplina, participación comunitaria, intersectorialidad, accesibilidad, descentralización, planificación, solidaridad, equidad, justicia social, cobertura universal, referencia y contrarreferencia.</p></div>
-      <div class="card"><span class="y">Lo que no es</span><h5>Dos confusiones</h5><p>La APS <b>no es el primer nivel de atención</b> (que es una forma de organizar recursos) y <b>no es medicina para pobres</b> ni atención de baja calidad. La APS <b>selectiva</b> (paquetes verticales para enfermedades o poblaciones específicas) es la versión recortada que se critica.</p></div>
-      <div class="card"><span class="y">APS renovada</span><h5>2003-2007</h5><p>A 25 años de Alma-Ata, la OPS revisa sus valores y principios. Razones: corregir inconsistencias, nuevos conocimientos, la APS como herramienta contra las inequidades, nuevos desafíos (envejecimiento, enfermedades emergentes, estilos de vida, urbanización, exclusión). <b>Declaración de Montevideo</b> (2005). Contexto: Ottawa, Objetivos del Milenio, Comisión de DSS.</p></div>
+      <div class="card"><span class="y">Benia, Macri y Berhier · 2008</span><h5>Lo que no es: dos confusiones</h5><p>La APS <b>no es el primer nivel de atención</b> (que es una forma de organizar recursos) y <b>no es medicina para pobres</b> ni atención de baja calidad. Para Benia y colaboradores, «primaria» hay que leerla como <b>primordial</b>: lo insustituible, el núcleo del sistema y no su periferia.</p></div>
+      <div class="card"><span class="y">De Lellis y Berra · 2015</span><h5>La APS selectiva</h5><p>En los años 80 y 90, con el discurso sanitario influido por los organismos multilaterales de crédito, la APS se leyó como un paquete de <b>intervenciones verticales</b> focalizadas en grupos de alto riesgo o enfermedades específicas. Estigmatizaba a los «vulnerables», con resultados limitados en equidad. La clase deja abierto el porqué: ¿interpretación inadecuada, respuesta a una propuesta ambiciosa, intereses de algunos?</p></div>
+      <div class="card"><span class="y">OPS · 2003-2007</span><h5>APS renovada</h5><p>A 25 años de Alma-Ata (2003), la OPS revisa sus valores y principios. Razones: corregir inconsistencias, nuevos conocimientos, la APS como herramienta contra las inequidades, nuevos desafíos (envejecimiento, enfermedades emergentes, estilos de vida, urbanización, exclusión). <b>Declaración de Montevideo</b> (2005). Contexto: Ottawa, Objetivos del Milenio, Comisión de DSS. El documento de 2007 propone <b>sistemas de salud basados en la APS</b>, con la <b>equidad</b> como valor central. No abandona Alma-Ata: corrige desvíos.</p></div>
+      <div class="card"><span class="y">OMS · 2000</span><h5>Sistemas de salud: objetivos y funciones</h5><p>Conjunto de organizaciones, instituciones y recursos dedicados a la actividad sanitaria. Tres objetivos: buena salud, capacidad de respuesta a las expectativas y financiamiento justo. Tres funciones (bloque <a href="#b6-2">6.2</a>): rectoría, financiamiento-aseguramiento y provisión.</p></div>
+      <div class="card"><span class="y">Saforcada · 1999</span><h5>El sistema total de salud</h5><p>La salud se produce también fuera del sector salud, en la vida cotidiana. Por eso Saforcada amplía el sistema: el <b>sistema oficial</b> (legislativo, judicial, gubernamental, formal y cuasi-formal) más el <b>sistema popular</b> (la población, sus saberes y efectores populares, como los curanderos), atravesados por <b>componentes intersubjetivos</b>. Lo informal y lo vincular son terreno de la psicología.</p></div>
     </div>
 
     <div class="tablewrap" style="margin-top:18px"><table class="mapa rap">
@@ -11550,7 +11731,7 @@ footer p{max-width:720px;margin:.6em auto}
         <tr><td class="n">Tercero</td><td>Patologías complejas que requieren alta especialización y tecnología.</td><td>Centros de referencia, trasplantes.</td></tr>
       </tbody>
     </table></div>
-    <p class="narrow" style="padding:0;margin-left:0;font-size:16px;margin-top:10px"><b>Referencia</b>: envío formal a un establecimiento de mayor complejidad, después de constatar que la capacidad resolutiva no alcanza. <b>Contrarreferencia</b>: retorno formal al establecimiento de origen, con la información para el seguimiento. <b>Complejidad</b>: depende de servicios, procedimientos y recursos humanos.</p>
+    <p class="narrow" style="padding:0;margin-left:0;font-size:16px;margin-top:10px"><b>Referencia</b>: envío formal a un establecimiento de mayor complejidad, después de constatar que la capacidad resolutiva no alcanza. <b>Contrarreferencia</b>: retorno formal al establecimiento de origen, con la información para el seguimiento. <b>Complejidad</b>: depende de servicios, procedimientos y recursos humanos. <b>Vignolo y colaboradores</b> (2011): los niveles de atención ordenan <b>recursos</b>; los de prevención, <b>acciones</b> según el momento de la enfermedad (historia natural de Leavell y Clark).</p>
 
     <div class="tablewrap" style="margin-top:18px"><table class="mapa rap">
       <thead><tr><th>Nivel de prevención</th><th>Objetivo</th><th>Mide</th></tr></thead>
@@ -11560,12 +11741,12 @@ footer p{max-width:720px;margin:.6em auto}
         <tr><td class="n">Terciaria</td><td>Rehabilitación y reinserción; reducir complicaciones, secuelas y discapacidad.</td><td>Reduce secuelas.</td></tr>
       </tbody>
     </table></div>
+    <p class="narrow" style="padding:0;margin-left:0;font-size:16px;margin-top:10px">Según la clase, cada nivel de prevención se corresponde <b>mayoritariamente</b> con el nivel de atención del mismo número, pero en cada nivel de atención caben acciones de <b>todos</b> los niveles de prevención (por ejemplo, grupos ODH, psicodiagnóstico, trabajo con familiares, rehabilitación).</p>
 
     <div class="rgrid" style="margin-top:18px">
-      <div class="card"><span class="y">Promoción</span><h5>Sigerist · Ottawa</h5><p>Sigerist (1946): la salud se promueve con condiciones de vida decentes, buen trabajo, educación, cultura física, ocio y descanso. Carta de Ottawa (1986): proceso que permite a las personas <b>incrementar el control sobre su salud</b> para mejorarla. Tres estrategias: abogar, facilitar (capacitar), mediar. Cinco áreas: política pública saludable, entornos favorables, acción comunitaria, habilidades personales, reorientar los servicios.</p></div>
-      <div class="card"><span class="y">Promoción y prevención</span><h5>Distintas pero conectadas</h5><p>La prevención parte de la enfermedad y los riesgos y suele emanar del sector sanitario; la promoción parte de la salud y de las condiciones de vida. Objetivos comunes (Restrepo y Málaga): mejorar la salud, políticas saludables, reorientar servicios. Se tocan en la educación para la salud, la participación y el empoderamiento.</p></div>
-      <div class="card"><span class="y">Equipo del primer nivel</span><h5>Equipo intersaberes</h5><p>Profesionales y miembros de la comunidad: saberes disciplinarios y no disciplinarios. Necesita objetivos compartidos, canales de comunicación y métodos comunes. El conflicto es inherente («un grupo sin conflictos es un grupo ya muerto», Rebellato), el poder aparece siempre y el equipo es un proceso con avances y retrocesos.</p></div>
-      <div class="card"><span class="y">Sistemas de salud · OMS 2000</span><h5>Objetivos y funciones</h5><p>Conjunto de organizaciones, instituciones y recursos dedicados a la actividad sanitaria. Tres objetivos: buena salud, capacidad de respuesta a las expectativas y financiamiento justo. Tres funciones (bloque <a href="#b6-2">6.2</a>): rectoría, financiamiento-aseguramiento y provisión.</p></div>
+      <div class="card"><span class="y">Sigerist · 1946 · OMS · 1986</span><h5>Promoción: de Sigerist a Ottawa</h5><p>Sigerist (1946): la salud se promueve con condiciones de vida decentes, buen trabajo, educación, cultura física, ocio y descanso. Carta de Ottawa (1986): proceso que permite a las personas <b>incrementar el control sobre su salud</b> para mejorarla. Prerrequisitos: paz, vivienda, educación, ingresos, justicia social, equidad. Tres estrategias: abogar, facilitar (capacitar), mediar. Cinco áreas: política pública saludable, entornos favorables, acción comunitaria, habilidades personales, reorientar los servicios.</p></div>
+      <div class="card"><span class="y">Buss · 2008 · Restrepo y Málaga · 2001</span><h5>Promoción y prevención: distintas pero conectadas</h5><p>Buss contrasta las dos. La prevención parte de la enfermedad y los riesgos, se dirige a grupos de alto riesgo y se apoya en el modelo médico. La promoción parte de una salud <b>positiva</b>, se dirige a toda la población y actúa sobre los determinantes. Objetivos comunes (Restrepo y Málaga): mejorar la salud, políticas saludables, reorientar servicios. Se tocan en la educación para la salud, la participación y el empoderamiento.</p></div>
+      <div class="card"><span class="y">Borrell · Kotter · Rebellato</span><h5>Equipo intersaberes del primer nivel</h5><p>Equipo (Borrell, 1996; Kotter, 1995): funciones interdependientes que resuelven mejor que si cada uno actuara aislado. El del primer nivel suma profesionales y miembros de la comunidad: saberes disciplinarios y no disciplinarios. Necesita objetivos compartidos, canales de comunicación y métodos comunes. El conflicto es inherente («un grupo sin conflictos es un grupo ya muerto», Rebellato), el poder aparece siempre y el equipo es un proceso con avances y retrocesos.</p></div>
     </div>
 
     <h4 class="eyebrow" style="margin-top:28px;color:var(--uc)">SNIS (Ley 18.211, 2007): lo que hay que saber</h4>
@@ -11576,17 +11757,28 @@ footer p{max-width:720px;margin:.6em auto}
       <div class="h"><b>Financiamiento</b>Seguro Nacional de Salud y FONASA: cobertura universal, equidad, solidaridad.</div>
       <div class="h"><b>Atención</b>Integral (promoción, prevención, diagnóstico precoz, rehabilitación, cuidados paliativos), con la APS como estrategia y prioridad del primer nivel.</div>
     </div>
-    <p class="narrow" style="padding:0;margin-left:0;font-size:16px"><b>Principios rectores</b> (art. 3, los centrales): promoción con énfasis en determinantes y estilos de vida; intersectorialidad; cobertura universal, accesibilidad y sustentabilidad; equidad, continuidad y oportunidad; orientación preventiva, integral y humanista; calidad con respeto de la bioética y los derechos humanos; decisión informada; participación social de trabajadores y usuarios; solidaridad en el financiamiento. <b>JUNASA</b>: administra el seguro; dos representantes del MSP (uno la preside), uno del MEF, uno del BPS, uno de prestadores, uno de trabajadores y uno de usuarios. Red por niveles, con referencia y contrarreferencia. La APS busca corregir <b>hospitalocentrismo, fragmentación y mercantilización</b>.</p>
+    <p class="narrow" style="padding:0;margin-left:0;font-size:16px"><b>Principios rectores</b> (art. 3, los centrales): promoción con énfasis en determinantes y estilos de vida; intersectorialidad; cobertura universal, accesibilidad y sustentabilidad; equidad, continuidad y oportunidad; orientación preventiva, integral y humanista; calidad con respeto de la bioética y los derechos humanos; decisión informada; participación social de trabajadores y usuarios; solidaridad en el financiamiento. <b>JUNASA</b>: administra el seguro; dos representantes del MSP (uno la preside), uno del MEF, uno del BPS, uno de prestadores, uno de trabajadores y uno de usuarios. Red por niveles, con referencia y contrarreferencia. La APS busca corregir <b>hospitalocentrismo, fragmentación y mercantilización</b>. <b>Tomasina y León</b>: de la mercancía al bien público, de la fragmentación a la integración; el modelo de atención es lo que más tarda en cambiar.</p>
 
-    <div class="call warn"><span class="lab">Trampas</span>APS ≠ primer nivel ≠ prevención primaria: la APS es una estrategia, el primer nivel es una forma de organizar recursos, la prevención primaria es una finalidad. La prevención secundaria baja la <b>prevalencia</b>, no la incidencia. En la JUNASA hay representantes de usuarios y trabajadores. El 80 % (primer nivel, clase) y el 95 % (primero más segundo, Vignolo et al.) no se contradicen. Bloques largos: <a href="#b6-1">6.1</a> a <a href="#b6-8">6.8</a>.</div>
+    <div class="card" style="margin-top:14px"><span class="y">Tomasina · s/f</span><h5>¿Quién cuida a quienes cuidan?</h5><p>Para Tomasina el trabajo es un <b>determinante</b> del proceso salud-enfermedad de quien trabaja. El <b>accidente de trabajo</b> es siempre multifactorial; la <b>enfermedad profesional</b> la causa directa y exclusivamente un agente del ambiente laboral, y se subregistra. Riesgos del sector: microclima, contaminantes físicos, químicos y biológicos, fatiga física y organización del trabajo (turnos rotativos, noches, carga horaria); en salud se suma el multiempleo. De ahí el <b>burnout</b>: agotamiento emocional, despersonalización y baja realización personal. Las condiciones y medio ambiente de trabajo (<b>CyMAT</b>) actúan como sistema: la respuesta es de gestión, con participación de los trabajadores.</p></div>
+
+    <div class="call nota"><span class="lab">Nota · clase y bloques</span>Una diapositiva de la clase fecha la Carta de Ottawa en 1988; la Carta es de <b>1986</b>, como dice la otra diapositiva y el bloque <a href="#b6-5">6.5</a>. Las razones para renovar la APS: la clase cita a la OPS (2003) con cuatro; el documento de 2007 (<a href="#b6-6">6.6</a>) suma una quinta.</div>
+
+    <div class="call warn"><span class="lab">Trampas</span>APS ≠ primer nivel ≠ prevención primaria: la APS es una estrategia, el primer nivel es una forma de organizar recursos, la prevención primaria es una finalidad. La prevención secundaria baja la <b>prevalencia</b>, no la incidencia. En la JUNASA hay representantes de usuarios y trabajadores. El 80 % (primer nivel, clase) y el 95 % (primero más segundo, Vignolo et al.) no se contradicen. Accidente de trabajo ≠ enfermedad profesional. Bloques largos: <a href="#b6-1">6.1</a> a <a href="#b6-8">6.8</a>.</div>
 
     <div class="desarrollo">
-      <h4>Pregunta probable</h4>
+      <h4>Preguntas probables</h4>
       <details class="preg dev"><summary><span class="n">1</span>«La APS es el primer nivel de atención.» Analice la afirmación.</summary>
         <div class="ans">
           <p>Es incorrecta. La <b>APS</b>, según Alma-Ata (1978), es una estrategia: atención esencial, accesible, con participación de la comunidad, integral e intersectorial, que constituye el núcleo del sistema de salud y forma parte del desarrollo social. Atraviesa todo el sistema y orienta cómo se organiza, se financia y se relaciona con la población. El <b>primer nivel de atención</b> es una forma de organizar los recursos según complejidad: el lugar más cercano a la población, que resuelve los problemas más frecuentes con tecnología simple.</p>
           <p>El primer nivel es donde la APS se expresa con más fuerza, pero reducir una a otro produce lo que Menéndez critica: la APS convertida en «atención primaria médica». Tampoco es medicina para pobres, que es lo que hace la APS selectiva. La Ley 18.211 lo muestra bien: el SNIS adopta la APS como estrategia de todo el sistema y, dentro de ella, prioriza el primer nivel.</p>
           <p class="clave">Evalúa: distinguir estrategia y nivel. Error típico: definir sólo uno de los dos términos.</p>
+        </div>
+      </details>
+      <details class="preg dev"><summary><span class="n">2</span>¿Por qué el agotamiento de los equipos de salud es un problema del sistema y no sólo de cada trabajador? Fundamente con Tomasina y relaciónelo con la Carta de Ottawa y con el SNIS.</summary>
+        <div class="ans">
+          <p>Para <b>Tomasina</b> el trabajo es un <b>determinante</b> del proceso salud-enfermedad de quien trabaja, también en los servicios de salud. El sector tiene riesgos propios y una organización del trabajo exigente (turnos rotativos, noches, carga horaria), a la que se suma el multiempleo. Esas condiciones y medio ambiente de trabajo (<b>CyMAT</b>) actúan como sistema, y su efecto global puede superar la suma de sus partes. El <b>burnout</b> (agotamiento emocional, despersonalización, baja realización personal) es una de sus expresiones. Leerlo como fragilidad individual deja intacta la causa: la respuesta es de gestión, con política de salud y seguridad en el trabajo, vigilancia y participación de los trabajadores.</p>
+          <p>La <b>Carta de Ottawa</b> (1986) da el marco: crear <b>entornos que apoyen la salud</b> vale también hacia adentro del sistema. El diagnóstico previo al SNIS ya señalaba el <b>multiempleo</b> como algo que conspiraba contra la calidad de la atención, y la APS renovada (OPS, 2007) cuenta los recursos humanos adecuados entre sus elementos. Cuidar a quienes cuidan es parte de la calidad.</p>
+          <p class="clave">Evalúa: usar las categorías de Tomasina y ligarlas a la promoción y al sistema. Error típico: proponer sólo soluciones individuales o confundir accidente de trabajo con enfermedad profesional.</p>
         </div>
       </details>
     </div>
@@ -11598,12 +11790,31 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 7</div>
     <h3>Que el servicio exista no quiere decir que resuelva tu problema</h3>
+    <p class="narrow" style="padding:0;margin-left:0">La unidad 6 dejó armado el sistema (APS, niveles, SNIS). Esta pregunta si la gente puede usarlo de verdad y qué cambia cuando quien consulta deja de ser un «paciente» y pasa a ser un <b>sujeto de derecho</b>. Ojo con los años: Saforcada y Juárez van sin año en los bloques, pero la clase les da fechas (ver la nota).</p>
 
-    <div class="rgrid">
-      <div class="card"><span class="y">Dos definiciones</span><h5>Frenk · Stolkiner</h5><p><b>Frenk</b> (1995): el <b>grado de ajuste</b> entre las características de los recursos de atención y las de la población, y la capacidad de esta para superar los obstáculos. <b>Stolkiner</b>: la accesibilidad es un <b>vínculo</b> entre usuarios y servicios, que combina las condiciones y discursos de los servicios con las condiciones y representaciones de los sujetos.</p></div>
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Frenk (1995)</td><td>Accesibilidad como <b>grado de ajuste</b> entre servicios y población.</td><td>clase</td></tr>
+        <tr><td class="n">Stolkiner</td><td>Accesibilidad como <b>vínculo</b> entre usuarios y servicios.</td><td><a href="#b7-1">7.1</a></td></tr>
+        <tr><td class="n">Comes (2003)</td><td>Disponibilidad ≠ acceso ≠ <b>accesibilidad</b> (resolver el problema).</td><td><a href="#b7-1">7.1</a></td></tr>
+        <tr><td class="n">Arias, Ramos y Suárez (2009)</td><td>Dimensiones de la accesibilidad y <b>obstáculos</b> en el Uruguay de la reforma.</td><td><a href="#b7-1">7.1</a></td></tr>
+        <tr><td class="n">Constitución (1934) · Ley 18.211 (2007)</td><td>Del Estado que atiende <b>sólo a indigentes</b> a la salud como derecho humano fundamental.</td><td>clase</td></tr>
+        <tr><td class="n">Comité DESC (2000)</td><td><b>Cuatro elementos</b> del derecho a la salud.</td><td>clase · <a href="#b7-1">7.1</a></td></tr>
+        <tr><td class="n">Rudolf (2013)</td><td>El derecho a la salud <b>no es</b> acceso a un establecimiento; el cambio de modelo es <b>cultural</b>.</td><td><a href="#b7-2">7.2</a></td></tr>
+        <tr><td class="n">Ley 18.335 (2008)</td><td><b>Derechos y obligaciones</b> de pacientes y usuarios.</td><td><a href="#b7-3">7.3</a></td></tr>
+        <tr><td class="n">Saforcada (s/f)</td><td><b>Barrera psicosociocultural</b>: co-construcción entre efectores y consultantes.</td><td><a href="#b7-4">7.4</a></td></tr>
+        <tr><td class="n">Juárez (s/f)</td><td>De «paciente» a <b>consultante</b>: las palabras revelan concepciones.</td><td><a href="#b7-5">7.5</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rgrid" style="margin-top:18px">
+      <div class="card"><span class="y">Frenk · 1995 · Stolkiner</span><h5>Dos definiciones</h5><p><b>Frenk</b> (1995): el <b>grado de ajuste</b> entre las características de los recursos de atención y las de la población, y la capacidad de esta para superar los obstáculos. <b>Stolkiner</b>: la accesibilidad es un <b>vínculo</b> entre usuarios y servicios, que combina las condiciones y discursos de los servicios con las condiciones y representaciones de los sujetos.</p></div>
       <div class="card"><span class="y">Comes · 2003</span><h5>Tres palabras que no son sinónimos</h5><p><b>Disponibilidad</b>: recursos materiales y humanos instalados. <b>Acceso</b>: capacidad del usuario de buscar y obtener atención. <b>Accesibilidad</b>: va más allá; implica que el encuentro <b>resuelva</b> el problema de salud.</p></div>
       <div class="card"><span class="y">Origen</span><h5>Años 60 y Alma-Ata</h5><p>El concepto surge en los 60; Alma-Ata lo hace característica de la APS. Como referencia: el primer nivel a no más de una hora, el segundo a dos y el tercero a seis.</p></div>
       <div class="card"><span class="y">Para qué sirve</span><h5>Un analizador</h5><p>La accesibilidad sirve para pensar las reformas, para medir la calidad del servicio y como <b>analizador de los derechos</b> de los usuarios.</p></div>
+      <div class="card"><span class="y">Arias, Ramos y Suárez · 2009</span><h5>Lo que encontraron en plena reforma</h5><p>Entrevistas en servicios uruguayos tras la creación del SNIS. Obstáculos: servicios repartidos de forma <b>inequitativa</b> en el territorio; recursos de atención psicológica escasos y poco racionalizados; edificios pensados para el trabajo individual y desde la enfermedad; lo individual por encima de lo comunitario, la prevención y la promoción; servicios desbordados. Del lado de los usuarios, <b>naturalización</b>.</p></div>
     </div>
 
     <div class="tablewrap" style="margin-top:18px"><table class="mapa rap">
@@ -11618,24 +11829,34 @@ footer p{max-width:720px;margin:.6em auto}
       </tbody>
     </table></div>
 
-    <div class="call nota"><span class="lab">Nota · clase y bloques</span>La clase presenta cinco dimensiones (geográfica, económica, organizacional, legal y cultural) más dos ejes transversales, información y participación. El bloque <a href="#b7-1">7.1</a> cuenta seis dimensiones porque trata la información como una dimensión más. Cualquiera de las dos versiones sirve si la explicás.</div>
+    <div class="call nota"><span class="lab">Nota · clase y bloques</span>La clase presenta cinco dimensiones (geográfica, económica, organizacional, legal y cultural) más dos ejes transversales, información y participación. El bloque <a href="#b7-1">7.1</a> cuenta seis dimensiones porque trata la información como una dimensión más. Cualquiera de las dos versiones sirve si la explicás. Años: la clase cita las estructuras psicosocioculturales como Saforcada (1999) y la barrera como Juárez y Saforcada (2015); los bloques <a href="#b7-4">7.4</a> y <a href="#b7-5">7.5</a> usan textos que el programa da sin año.</div>
 
     <div class="rgrid" style="margin-top:18px">
-      <div class="card"><span class="y">Del indigente al derecho</span><h5>Constitución 1934 frente a SNIS 2007</h5><p>El artículo 44 de la Constitución (1934) obliga al Estado a atender gratis <b>sólo a indigentes</b> o carentes de recursos. La ley del SNIS (2007) define la salud como <b>derecho humano fundamental</b>, cuyo ejercicio el Estado debe garantizar a toda la población residente.</p></div>
+      <div class="card"><span class="y">Del indigente al derecho</span><h5>Constitución 1934 frente a SNIS 2007</h5><p>El artículo 44 de la Constitución (1934) obliga al Estado a atender gratis <b>sólo a indigentes</b> o carentes de recursos. La ley del SNIS (2007) define la salud como <b>derecho humano fundamental</b>, cuyo ejercicio el Estado debe garantizar a toda la población residente. Antecedente: la Declaración Universal de los Derechos Humanos (1948).</p></div>
       <div class="card"><span class="y">Comité DESC · 2000</span><h5>Cuatro elementos del derecho a la salud</h5><p><b>Disponibilidad</b>, <b>accesibilidad</b> (no discriminación, física, económica, información), <b>aceptabilidad</b> (ética, cultura, género, ciclo de vida) y <b>calidad</b>. Los derechos son universales, indivisibles e interdependientes. El derecho a la salud no es el derecho a estar sano.</p></div>
-      <div class="card"><span class="y">Ley 18.335 · 2008</span><h5>Derechos y deberes</h5><p>Define servicio de salud, usuario (quien tiene derecho a usar los servicios) y paciente (quien recibe atención; también sus familiares). Derechos: atención integral (promoción a cuidados paliativos), calidad, medicamentos de calidad, información y acuerdo sobre los procedimientos, negarse a recibir atención. Deberes: cuidar la propia salud y dar información veraz al equipo.</p></div>
+      <div class="card"><span class="y">Rudolf · 2013</span><h5>Salud no es asistencia</h5><p>Rudolf pregunta qué <b>profesionales</b> necesita la reforma. En Uruguay domina una <b>matriz medicalizada</b>: biologicista, individualista, centrada en la enfermedad, que <b>expropia</b> la salud a la gente. El derecho a la salud se expresa en tener <b>menos oportunidades de necesitar</b> el sistema. El cambio verdadero es <b>cultural</b>.</p></div>
+      <div class="card"><span class="y">Ley 18.335 · 2008</span><h5>Derechos y deberes</h5><p>Define servicio de salud, usuario (quien tiene derecho a usar los servicios) y paciente (quien recibe atención; también sus familiares). Derechos: atención integral (promoción a cuidados paliativos), calidad, medicamentos de calidad, información y acuerdo sobre los procedimientos, negarse a recibir atención, trato digno, conocer su enfermedad (y no saber). Deberes: cuidar la propia salud y dar información veraz al equipo. En centros de Montevideo, el 85 % (2011) y el 60 % (2018) de los usuarios no conocía sus derechos.</p></div>
       <div class="card"><span class="y">Con y sin enfoque de derechos</span><h5>Qué cambia en la relación</h5><p>Si el personal trabaja con enfoque de derechos, la relación fluye, sea el usuario un sujeto de derecho o un «paciente». Si el personal no lo tiene: frente a un sujeto de derecho surge tensión o conflicto, que puede terminar o no en un servicio adecuado; frente a un «paciente» no hay oposición, pero el servicio puede ser ineficiente y dañar la salud.</p></div>
+      <div class="card"><span class="y">Saforcada · s/f</span><h5>La barrera psicosociocultural</h5><p>Por qué tanta gente no vuelve a la consulta: la medicina occidental arrastra agresividad y deshumanización desde la Edad Media; en la posguerra se suma la <b>mercantilización</b> (mercados de la enfermedad). La barrera es una <b>co-construcción</b> entre el componente formal y el informal (los legos que consultan); lo positivo construye <b>puentes</b>. Es muy estable, pero transformable con cambio planificado.</p></div>
+      <div class="card"><span class="y">Juárez · s/f</span><h5>De pacientes a consultantes</h5><p>Cómo se nombra al otro revela cómo se lo concibe. «Paciente» arrastra la pasividad del modelo médico hegemónico; el trato <b>pronominal asimétrico</b> (el médico tutea, la familia dice «usted» y «doctor») es control. Efectos: rechazo, no adhesión e incluso efectos PNIE. Propone <b>consultante</b>: un sujeto curioso e indagador, con derechos y autorresponsabilidades. El psicólogo sanitario puede trabajar esa relación.</p></div>
     </div>
 
-    <div class="call warn"><span class="lab">Trampas</span>Acceso no es accesibilidad: haber sido atendido no garantiza que el problema se haya resuelto. La barrera psicosociocultural se construye entre <b>los dos</b> componentes, el formal y el informal; no es «la cultura de los pacientes». La dimensión económica también incluye la inversión del sistema, no sólo el bolsillo del usuario. Bloques largos: <a href="#b7-1">7.1</a> a <a href="#b7-5">7.5</a>.</div>
+    <div class="call warn"><span class="lab">Trampas</span>Acceso no es accesibilidad: haber sido atendido no garantiza que el problema se haya resuelto. La barrera psicosociocultural se construye entre <b>los dos</b> componentes, el formal y el informal; no es «la cultura de los pacientes». La dimensión económica también incluye la inversión del sistema, no sólo el bolsillo del usuario. Para Rudolf, Alma-Ata y Ottawa son <b>sintetizadoras</b>, no inauguradoras. Consulto (el médico) ≠ consultante (quien consulta). Bloques largos: <a href="#b7-1">7.1</a> a <a href="#b7-5">7.5</a>.</div>
 
     <div class="desarrollo">
-      <h4>Pregunta probable</h4>
+      <h4>Preguntas probables</h4>
       <details class="preg dev"><summary><span class="n">1</span>Diferencie disponibilidad, acceso y accesibilidad. ¿Por qué se dice que la accesibilidad es un analizador de los derechos de los usuarios?</summary>
         <div class="ans">
           <p>Comes (2003) distingue tres conceptos. La <b>disponibilidad</b> es la capacidad instalada: recursos materiales y humanos para producir servicios. El <b>acceso</b> es la capacidad del usuario de buscar y obtener atención. La <b>accesibilidad</b> es más amplia: implica que el encuentro entre servicio y usuario resuelva el problema de salud. Stolkiner la piensa como un vínculo, y Frenk como un ajuste entre lo que ofrece el servicio y lo que la población puede hacer para superar obstáculos.</p>
           <p>Es un analizador de derechos porque cada barrera (geográfica, económica, organizacional, legal, cultural, de información) muestra un punto donde el derecho a la salud, que la ley del SNIS define como derecho humano fundamental, no se cumple en la práctica. El Comité DESC incluye la accesibilidad entre los cuatro elementos del derecho a la salud. Un usuario informado, que conoce sus derechos (Ley 18.335) y sabe dónde reclamar, se constituye como sujeto de derecho.</p>
           <p class="clave">Evalúa: la gradación de los tres términos y el enlace con el enfoque de derechos. Error típico: usar accesibilidad como sinónimo de «llegar al centro de salud».</p>
+        </div>
+      </details>
+      <details class="preg dev"><summary><span class="n">2</span>¿Por qué, para Rudolf, garantizar el derecho a la salud no es lo mismo que garantizar el acceso a un establecimiento? ¿Qué responsabilidad les toca a los profesionales? Ilústrelo con los hallazgos de Arias, Ramos y Suárez.</summary>
+        <div class="ans">
+          <p><b>Rudolf</b> (2013) pide distinguir salud de asistencia médica. El derecho a la salud no es el derecho a estar sano ni a ser atendido al enfermar: es el derecho a un sistema de protección que dé igualdad de oportunidades para alcanzar el mayor nivel de salud posible. Por eso se expresa en <b>menos oportunidades de necesitar</b> el sistema. El obstáculo es una <b>matriz medicalizada</b> que expropia la salud a la gente. A los profesionales les toca formarse en una salud positiva, trabajar en equipo y reconocer a los ciudadanos como «dueños» de su salud: el cambio es <b>cultural</b>, no sólo legal.</p>
+          <p><b>Arias, Ramos y Suárez</b> (2009) muestran esa matriz en los servicios de la reforma: edificios pensados para la atención individual, poca prevención y promoción, usuarios que naturalizan los obstáculos. Que haya un psicólogo en la policlínica (disponibilidad) o que alguien consiga turno (acceso) no garantiza la <b>accesibilidad</b>, y menos el derecho a la salud en el sentido de Rudolf.</p>
+          <p class="clave">Evalúa: la distinción salud / asistencia y el papel de los profesionales, con un ejemplo de los hallazgos. Error típico: reducir el derecho a la salud a «que haya servicios» o a la existencia de la ley.</p>
         </div>
       </details>
     </div>
@@ -11647,23 +11868,45 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 8</div>
     <h3>Tener cobertura y acceso no alcanza: hay que evaluar cómo se atiende</h3>
+    <p class="narrow" style="padding:0;margin-left:0">La unidad 7 preguntaba si la gente llega a los servicios; esta, cómo sabemos si un servicio funciona bien y quién lo dice: la ciencia, la institución o el usuario. Se cruzan la tradición de la <b>calidad de la atención</b> y la <b>perspectiva del usuario</b>, con la salud mental en Uruguay como caso. Ojo con los años: Donabedian aparece con 1966 (la tríada) y 1980 (lo que retoman Salinas y González); Palmer y Grönroos, con 1983.</p>
 
-    <div class="rgrid">
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Donabedian (1966)</td><td><b>Estructura, proceso, resultado</b>.</td><td><a href="#b8-1">8.1</a></td></tr>
+        <tr><td class="n">Palmer (1983)</td><td><b>Cinco elementos</b> de la calidad.</td><td><a href="#b8-1">8.1</a></td></tr>
+        <tr><td class="n">Grönroos (1983)</td><td>Calidad <b>funcional</b>: la percibida.</td><td><a href="#b8-1">8.1</a></td></tr>
+        <tr><td class="n">Salinas y González (2006)</td><td>En psicología no alcanza con la <b>satisfacción</b>.</td><td><a href="#b8-2">8.2</a></td></tr>
+        <tr><td class="n">Suñol y Bañeres (1997)</td><td>Calidad como <b>reducción de la variabilidad innecesaria</b>.</td><td>clase</td></tr>
+        <tr><td class="n">Pascoe (1983)</td><td>Satisfacción ligada a contexto, proceso y resultados.</td><td>clase</td></tr>
+        <tr><td class="n">Domínguez et al. (2021)</td><td>Lo que valora el usuario <b>cambia según el servicio</b>.</td><td><a href="#b8-2">8.2</a></td></tr>
+        <tr><td class="n">Llinás Delgado (2010)</td><td>Calidad <b>centrada en el ser humano</b>, no sólo cobertura.</td><td><a href="#b8-1">8.1</a></td></tr>
+        <tr><td class="n">OMS (2020)</td><td><b>Siete atributos</b> de un servicio de calidad.</td><td><a href="#b8-1">8.1</a></td></tr>
+        <tr><td class="n">OPS (2023)</td><td>Salud mental: 14 % de la carga; 75-90 % sin atención oportuna.</td><td>clase</td></tr>
+        <tr><td class="n">Ley 19.529 (2017)</td><td><b>Modelo comunitario</b> y de derechos.</td><td><a href="#b8-3">8.3</a></td></tr>
+        <tr><td class="n">MSP (2020)</td><td>Plan 2020-2027: <b>tres modelos</b> que coexisten y nudos críticos.</td><td><a href="#b8-4">8.4</a></td></tr>
+        <tr><td class="n">Piñol y Sanz (2004)</td><td>Medir la <b>calidad de vida</b> (CVRS) en atención primaria.</td><td><a href="#b8-5">8.5</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rgrid" style="margin-top:18px">
       <div class="card"><span class="y">Evaluar</span><h5>Qué es</h5><p>Un proceso sistemático y científico: <b>medir</b> un fenómeno o proceso, <b>comparar</b> con criterios definidos de antemano y <b>generar conocimiento</b> para mejorar la calidad. Con instrumentos estandarizados que den datos comparables, en tres niveles: <b>micro</b> (práctica clínica), <b>meso</b> (servicio o institución) y <b>macro</b> (sistema y políticas).</p></div>
       <div class="card"><span class="y">Monitorear</span><h5>Qué agrega</h5><p>Recoger datos de forma <b>continua</b> para ver si los servicios cumplen estándares de seguridad, eficacia, oportunidad, eficiencia y satisfacción. Su fin es la mejora continua y la toma de decisiones basada en evidencia.</p></div>
-      <div class="card"><span class="y">Donabedian · Palmer</span><h5>Los dos clásicos</h5><p>Donabedian: <b>estructura</b> (con qué se atiende), <b>proceso</b> (cómo) y <b>resultado</b> (qué se logra). Palmer (1983): calidad científico-técnica, efectividad, eficiencia, accesibilidad y satisfacción del usuario.</p></div>
-      <div class="card"><span class="y">Salinas y González · 2006</span><h5>Cuatro criterios de calidad</h5><p>Atención según el estado actual de la ciencia; cuidados apropiados a las necesidades; brindar de forma idónea los cuidados disponibles; lograr cuidados que satisfagan al paciente. También: reducir la variabilidad innecesaria en diagnóstico y tratamiento.</p></div>
-      <div class="card"><span class="y">Satisfacción</span><h5>Indicador de varias cosas</h5><p>Indica si la atención es adecuada, su calidad, el uso que se hace de los servicios y la adherencia al tratamiento. Depende del contexto, el proceso y los resultados, y muestra si el tratamiento está centrado en la persona.</p></div>
-      <div class="card"><span class="y">OMS</span><h5>Siete atributos de un servicio de calidad</h5><p>Eficaz, seguro, centrado en las personas, oportuno, equitativo, integrado (toda la gama de servicios en el curso de vida) y eficiente.</p></div>
+      <div class="card"><span class="y">Donabedian · 1966 · Palmer · 1983 · Grönroos · 1983</span><h5>Los clásicos</h5><p>Donabedian: <b>estructura</b> (recursos, organización), <b>proceso</b> (cómo se presta la asistencia) y <b>resultado</b> (logros en salud, valoración del paciente). Palmer: calidad científico-técnica, efectividad, eficiencia, accesibilidad y satisfacción del usuario. Grönroos agrega la calidad <b>funcional</b> (la percibida por el paciente) y la corporativa (la imagen del centro).</p></div>
+      <div class="card"><span class="y">Salinas y González · 2006</span><h5>Cuatro criterios de calidad</h5><p>Atención según el estado actual de la ciencia; cuidados apropiados a las necesidades; brindar de forma idónea los cuidados disponibles; lograr cuidados que satisfagan al paciente. En psicología casi sólo se medía la satisfacción: proponen adaptar los modelos médicos, sobre todo en la práctica extendida. En clase se suma otra definición: <b>reducir la variabilidad innecesaria</b> en diagnóstico, tratamiento y cuidados (Suñol y Bañeres, 1997).</p></div>
+      <div class="card"><span class="y">Satisfacción · Domínguez et al. · 2021</span><h5>Indicador de varias cosas</h5><p>Indica si la atención es adecuada, su calidad, el uso que se hace de los servicios y la adherencia al tratamiento. Depende del contexto, el proceso y los resultados (Pascoe, 1983), y muestra si el tratamiento está centrado en la persona. Su núcleo es el cumplimiento de <b>expectativas</b>. En Monterrey, Domínguez y colaboradores ven que lo que pesa cambia según el servicio: horarios y limpieza en uno, trato administrativo en otros.</p></div>
+      <div class="card"><span class="y">OMS · 2020 · Llinás Delgado · 2010</span><h5>Siete atributos de un servicio de calidad</h5><p>Eficaz, seguro, centrado en las personas, oportuno, equitativo, integrado (toda la gama de servicios en el curso de vida) y eficiente. Llinás Delgado advierte que muchas reformas tienen como meta única la <b>cobertura</b>: pide modelos centrados en el ser humano.</p></div>
     </div>
 
     <h4 class="eyebrow" style="margin-top:28px;color:var(--uc)">Salud mental: el caso que trabaja la clase</h4>
     <div class="hilo">
       <div class="h"><b>El problema</b>Los problemas de salud mental son cerca del 14 % de la carga global de enfermedad, y entre el 75 % y el 90 % de quienes los tienen no recibe atención oportuna (OPS, 2023).</div>
       <div class="h"><b>Uruguay</b>Ley 18.211; desde 2011 los prestadores deben dar atención en salud mental, con psicoterapia; Ley 19.529 y Plan Nacional 2020-2027.</div>
+      <div class="h"><b>Plan 2020-2027</b>Coexisten tres modelos: <b>asilar, hospitalocéntrico y comunitario</b>. Nudo crítico: falta de monitoreo de la calidad.</div>
       <div class="h"><b>El hueco</b>El Plan pide datos rutinarios y de calidad, pero Uruguay todavía no tiene un sistema de evaluación y monitoreo de esas prestaciones.</div>
       <div class="h"><b>Lo que propone el Plan</b>Evaluar la calidad de los dispositivos, medir la satisfacción de usuarios y familias, evaluar procesos y resultados de las intervenciones.</div>
-      <div class="h"><b>Investigación</b>Proyectos universitarios de Dogmanas y Arias sobre psicoterapias para jóvenes en el SNIS y un sistema de evaluación y monitoreo.</div>
+      <div class="h"><b>Investigación</b>Proyectos universitarios (CSIC, 2017-2025) sobre psicoterapias para jóvenes en el SNIS y un sistema de evaluación y monitoreo.</div>
     </div>
 
     <div class="tablewrap" style="margin-top:12px"><table class="mapa rap">
@@ -11675,17 +11918,28 @@ footer p{max-width:720px;margin:.6em auto}
       </tbody>
     </table></div>
 
+    <div class="card" style="margin-top:14px"><span class="y">Piñol y Sanz · 2004</span><h5>La calidad de vida como resultado</h5><p>La calidad de vida relacionada con la salud (<b>CVRS</b>) es un resultado final centrado en la persona, que pesa más que las pruebas clínicas. En atención primaria sirve para <b>cribar</b> problemas indetectables y evaluar la respuesta al tratamiento (viñetas <b>COOP-WONCA</b>).</p></div>
+
     <div class="call caso"><span class="lab">El argumento de la clase</span>No basta con que el usuario tenga derecho a psicoterapia (cobertura) ni con contar cuántos accedieron (acceso). Un servicio con cobertura universal y acceso amplio puede no ser de calidad si la atención es despersonalizada, fragmentada o sin resultados clínicos. Evaluar tiene un fundamento ético y de derechos: suma la voz de los usuarios.</div>
 
-    <div class="call warn"><span class="lab">Trampas</span>Evaluar no es lo mismo que monitorear: uno es un juicio contra criterios, el otro una recolección continua. Satisfacción no es calidad técnica. PROM mide resultados; PREM, experiencia. Bloques largos: <a href="#b8-1">8.1</a> a <a href="#b8-5">8.5</a>.</div>
+    <div class="call nota"><span class="lab">Nota · clase y bloques</span>Palmer: «dimensiones» en clase, «elementos» en <a href="#b8-1">8.1</a>; son los mismos cinco. La reducción de la variabilidad: en clase, definición de calidad; en el bloque, parte del proceso de Donabedian. El documento de los siete atributos se cita como OMS (2020), según el programa; a veces figura como de la OPS.</div>
+
+    <div class="call warn"><span class="lab">Trampas</span>Evaluar no es lo mismo que monitorear: uno es un juicio contra criterios, el otro una recolección continua. Satisfacción no es calidad técnica. PROM mide resultados; PREM, experiencia. CVRS ≠ satisfacción con el servicio. Bloques largos: <a href="#b8-1">8.1</a> a <a href="#b8-5">8.5</a>.</div>
 
     <div class="desarrollo">
-      <h4>Pregunta probable</h4>
+      <h4>Preguntas probables</h4>
       <details class="preg dev"><summary><span class="n">1</span>Si los prestadores del SNIS ya deben brindar atención psicológica, ¿por qué es necesario evaluar la calidad de esa atención? Fundamente.</summary>
         <div class="ans">
           <p>Porque cobertura, acceso y calidad son cosas distintas. La cobertura dice que el derecho existe; el acceso, cuántos llegaron. Ninguno dice si la atención fue adecuada, oportuna, centrada en la persona y eficaz. Con Donabedian se puede evaluar la estructura (recursos, profesionales), el proceso (cómo se atiende, tiempos, trato) y el resultado (cambios en la salud y la satisfacción). La OMS pide servicios eficaces, seguros, centrados en las personas, oportunos, equitativos, integrados y eficientes.</p>
           <p>En salud mental el problema es agudo: la mayoría de quienes lo necesitan no recibe atención oportuna, y Uruguay, pese a la Ley 19.529 y al Plan 2020-2027, todavía no tiene un sistema de evaluación de esas prestaciones. Evaluar con instrumentos como PROM y PREM incorpora la perspectiva del usuario, permite mejorar de forma continua y tomar decisiones con evidencia en los niveles micro, meso y macro. Tiene, además, un fundamento ético: el usuario como sujeto de derecho y participante de la evaluación.</p>
           <p class="clave">Evalúa: distinguir cobertura, acceso y calidad y nombrar herramientas concretas. Error típico: responder sólo «para mejorar».</p>
+        </div>
+      </details>
+      <details class="preg dev"><summary><span class="n">2</span>Según el Plan Nacional de Salud Mental 2020-2027, en Uruguay coexisten tres modelos de atención. ¿Cuáles son y qué nudos críticos frenan el modelo comunitario que exige la Ley 19.529? Analícelos con la tríada de Donabedian.</summary>
+        <div class="ans">
+          <p>La <b>Ley 19.529</b> (2017) deroga la ley de 1936 y fija un modelo <b>comunitario</b> y de derechos: atención desde la APS, hospitalización restringida y prohibición de nuevos asilos y monovalentes. El <b>Plan 2020-2027</b> (MSP) constata que ese modelo convive con el <b>asilar</b> y el <b>hospitalocéntrico</b>, y que el comunitario tiene muy poco desarrollo en el sector privado.</p>
+          <p>Leídos con <b>Donabedian</b>, los nudos críticos del Plan recorren la tríada. El Plan ordena sus nudos por dimensiones propias; leerlos con la tríada es una aplicación. De <b>estructura</b>: persistencia de monovalentes, recursos humanos insuficientes, concentración en Montevideo. De <b>proceso</b>: fragmentación, falta de protocolos, demoras. De <b>resultado</b>: insuficiente definición de estándares de efectividad y poca evaluación de la satisfacción. Por eso la línea de información y monitoreo es la que permitiría evaluar resultados: sin ella no se sabe si el cambio de modelo funciona.</p>
+          <p class="clave">Evalúa: nombrar los tres modelos, ubicar nudos en cada plano y ligarlos a la ley. Error típico: tratar la ley como si ya hubiera cambiado el modelo, o decir que el primer plan es de 2020 (es de 1986).</p>
         </div>
       </details>
     </div>
@@ -11697,15 +11951,40 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 9</div>
     <h3>Enfermar es también una experiencia subjetiva, y se juega en un vínculo</h3>
-    <p class="narrow" style="padding:0;margin-left:0">«Asistir» viene de detenerse junto a alguien: puede ser estar presente (actitud pasiva) o ayudar y acompañar (actitud activa). Una relación asistencial parece hecha de alguien que padece y pide ayuda, un profesional capacitado y el vínculo entre ambos. Pero la salud y la enfermedad pasan por la representación subjetiva y el comportamiento de personas insertas en la vida social (Morales Calatayud, 1997): hay que ampliar la mirada a familias, equipos, instituciones y sociedad.</p>
+    <p class="narrow" style="padding:0;margin-left:0">«Asistir» viene de detenerse junto a alguien: puede ser estar presente (actitud pasiva) o ayudar y acompañar (actitud activa). Una relación asistencial parece hecha de alguien que padece y pide ayuda, un profesional capacitado y el vínculo entre ambos. Pero la salud y la enfermedad pasan por la representación subjetiva y el comportamiento de personas insertas en la vida social (Morales Calatayud, 1997): hay que ampliar la mirada a familias, equipos, instituciones y sociedad. Tras evaluar la atención (unidad 8), la unidad entra en el encuentro mismo y en el hospital. Ojo: aquí Morales Calatayud es el de <b>1997</b>; los textos suyos de la unidad 10 son de <b>2009</b>.</p>
 
-    <div class="rgrid">
-      <div class="card"><span class="y">Lévi-Strauss</span><h5>Eficacia simbólica</h5><p>La eficacia de la magia se apoya en tres creencias: la del hechicero en su técnica, la del enfermo en el poder del hechicero y la de la opinión colectiva. La eficacia de la relación asistencial se conoce desde la Antigüedad (el «don carismático» del médico).</p></div>
-      <div class="card"><span class="y">Parsons</span><h5>Dos roles asimétricos</h5><p>La enfermedad perturba el funcionamiento social y la medicina es el mecanismo para enfrentarla. <b>Rol de enfermo</b>: buscar ayuda, aceptar la asimetría y colaborar, quedar eximido de sus roles, no ser culpado. <b>Rol profesional</b>: aplicar su saber en bien del otro, objetividad, neutralidad afectiva, acceso a la intimidad, dominio de la relación.</p></div>
-      <div class="card"><span class="y">De usuario a paciente</span><h5>Padecer y consultar</h5><p>La persona detecta que «algo no está bien» y espera curarse (Tizón). El <b>padecimiento</b> es sentir y sufrir síntomas, vigilar el cuerpo, darles sentido y decidir si pedir ayuda (Martín Alfonso). La demanda busca reorganizar la relación del sujeto con su cuerpo a través del vínculo con el médico (Cortés). Asumir el rol de enfermo depende de la cultura.</p></div>
-      <div class="card"><span class="y">Lo que se despliega</span><h5>Fantasías y explicaciones</h5><p>Fantasías de enfermedad y de ser o no ayudado; «¿qué me pasa?, ¿por qué a mí?»; la enfermedad vivida como desgracia, herida narcisista, castigo, desafío u oportunidad. Se expresan ansiedad, angustia, regresión. En el vínculo: exigencias desmedidas, sumisión, cooperación aparente, colaboración o sabotaje.</p></div>
-      <div class="card"><span class="y">Dapueto y Varela</span><h5>Mentalización y duelo</h5><p>La <b>capacidad de mentalización</b> procesa afectiva y cognitivamente la nueva realidad; protege de la desorganización somática (la desorganización mental es factor de riesgo). El denominador común de los pacientes es el <b>duelo</b>: por lo que no se fue y por lo que ya no se podrá ser.</p></div>
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Morales Calatayud (1997)</td><td>Salud y enfermedad pasan por la <b>representación subjetiva</b>; lo psicológico modula la susceptibilidad a enfermar.</td><td>clase</td></tr>
+        <tr><td class="n">Lévi-Strauss (1987)</td><td><b>Eficacia simbólica</b>: la cura se apoya en tres creencias.</td><td>clase</td></tr>
+        <tr><td class="n">Parsons</td><td><b>Rol de enfermo</b> y rol profesional: roles asimétricos aprendidos socialmente.</td><td><a href="#b9-2">9.2</a></td></tr>
+        <tr><td class="n">Tizón García (s/f)</td><td>Lo que se despliega en el paciente <b>y en el médico</b>: fantasías, esperanzas, temores.</td><td><a href="#b9-1">9.1</a></td></tr>
+        <tr><td class="n">Martín Alfonso (2003)</td><td>Toda enfermedad lleva <b>atributos sociales</b>: relevancia, visibilidad, amenaza, reversibilidad.</td><td>clase · <a href="#b9-1">9.1</a></td></tr>
+        <tr><td class="n">Arganis</td><td>El <b>padecimiento</b>: sentir síntomas, vigilar el cuerpo, decidir si pedir ayuda.</td><td>clase · <a href="#b9-1">9.1</a></td></tr>
+        <tr><td class="n">Cortés</td><td><b>Doble demanda</b>: curar la enfermedad y resignificar el padecimiento.</td><td><a href="#b9-1">9.1</a></td></tr>
+        <tr><td class="n">Dapueto y Varela (s/f)</td><td><b>Mentalización</b>, duelo y diagnóstico en cuatro ejes.</td><td><a href="#b9-1">9.1</a></td></tr>
+        <tr><td class="n">Caporale</td><td><b>Adaptación</b> a la enfermedad en tres planos y tres momentos.</td><td>clase</td></tr>
+        <tr><td class="n">Nieto-Munuera y cols. (2004)</td><td>La relación como institución y sistema; el <b>hospital</b> puede producir indefensión.</td><td><a href="#b9-2">9.2</a></td></tr>
+        <tr><td class="n">Mechanic (1962)</td><td><b>Conducta de enfermedad</b>: mismos síntomas, respuestas distintas.</td><td><a href="#b9-3">9.3</a></td></tr>
+        <tr><td class="n">Moreno-Altamirano (2007)</td><td>El <b>trayecto</b> salud-padecimiento-enfermedad-atención; disease, illness, sickness.</td><td><a href="#b9-4">9.4</a></td></tr>
+        <tr><td class="n">Rodríguez Silva (2006)</td><td>Tres <b>tipos de relación</b> y una bioética de tres polos.</td><td><a href="#b9-5">9.5</a></td></tr>
+        <tr><td class="n">Becker (2009)</td><td>Tratamiento y hospitalización <b>redefinen la identidad</b>.</td><td>clase</td></tr>
+        <tr><td class="n">Beauchamp y Childress (1979)</td><td>Los <b>cuatro principios</b> de la bioética.</td><td>clase</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rgrid" style="margin-top:18px">
+      <div class="card"><span class="y">Lévi-Strauss · 1987</span><h5>Eficacia simbólica</h5><p>La eficacia de la magia se apoya en tres creencias: la del hechicero en su técnica, la del enfermo en el poder del hechicero y la de la opinión colectiva. La eficacia de la relación asistencial se conoce desde la Antigüedad (el «don carismático» del médico).</p></div>
+      <div class="card"><span class="y">Parsons</span><h5>Dos roles asimétricos</h5><p>Funcionalismo: la enfermedad perturba el funcionamiento social y la medicina es el mecanismo para enfrentarla. <b>Rol de enfermo</b>: buscar ayuda, aceptar la asimetría y colaborar, quedar eximido de sus roles, no ser culpado. <b>Rol profesional</b>: aplicar su saber en bien del otro, objetividad, neutralidad afectiva, acceso a la intimidad, dominio de la relación.</p></div>
+      <div class="card"><span class="y">Tizón · Martín Alfonso · Arganis · Cortés</span><h5>De usuario a paciente</h5><p>La persona detecta que «algo no está bien» y espera curarse (Tizón). Toda enfermedad lleva atributos sociales: relevancia, visibilidad, amenaza (Martín Alfonso, 2003). El <b>padecimiento</b> es sentir y sufrir síntomas, vigilar el cuerpo, darles sentido y decidir si pedir ayuda (Arganis). La demanda busca reorganizar la relación del sujeto con su cuerpo a través del vínculo con el médico (Cortés). Asumir el rol de enfermo depende de la cultura.</p></div>
+      <div class="card"><span class="y">Tizón García · s/f</span><h5>Lo que se despliega</h5><p>Fantasías de enfermedad y de ser o no ayudado; «¿qué me pasa?, ¿por qué a mí?»; la enfermedad vivida como desgracia, herida narcisista, castigo, desafío u oportunidad. Se expresan ansiedad, angustia, regresión. El médico también trae esperanzas (ser útil, ser valorado) y temores (hacer daño, fallar). Si no se reconocen, el vínculo se traba: exigencias desmedidas, sumisión, <b>cooperación aparente</b>, colaboración o sabotaje.</p></div>
+      <div class="card"><span class="y">Dapueto y Varela · s/f</span><h5>Mentalización y duelo</h5><p>La <b>capacidad de mentalización</b> procesa afectiva y cognitivamente la nueva realidad; protege de la desorganización somática (la desorganización mental es factor de riesgo). El denominador común de los pacientes es el <b>duelo</b>: por lo que no se fue y por lo que ya no se podrá ser. Diagnóstico en cuatro ejes: biomédico, psicológico, sociofamiliar, asistencial.</p></div>
       <div class="card"><span class="y">Caporale</span><h5>Adaptación en tres planos</h5><p><b>Biológico</b>: limitaciones, dolor, esquema corporal. <b>Psicológico</b>: fragilidad, dependencia, pasividad, baja autoestima, duelo, herida narcisista, amenaza de muerte. <b>Sociofamiliar</b>: roles alterados, aislamiento, sobreprotección o discriminación, problemas económicos y laborales. Evolución frecuente: noticia (shock, negación), ansiedad paranoide (buscar culpables), metabolización (adaptación activa).</p></div>
+      <div class="card"><span class="y">Nieto-Munuera y cols. · 2004</span><h5>El hospital como institución</h5><p>La internación impone aislamiento, despersonalización, pérdida de intimidad y dependencia; con Seligman, la falta de control y de previsibilidad produce <b>indefensión</b>. Hay respuestas no adaptativas, como la sumisión excesiva. Interviene todo el equipo, dando información y control; la <b>interconsulta</b> actúa sobre el paciente y el <b>enlace</b>, sobre el contexto asistencial.</p></div>
+      <div class="card"><span class="y">Mechanic · 1962</span><h5>Conducta de enfermedad</h5><p>«Dos personas con los mismos síntomas pueden comportarse de modo totalmente distinto». La <b>conducta de enfermedad</b> es cómo cada uno percibe, interpreta y responde a sus síntomas, condicionado por lo social y lo personal. Nieto-Munuera y cols. (2004) la retoman para volver operativo el modelo biopsicosocial de Engel (1977). No confundir con el rol de enfermo (Parsons) ni con el afrontamiento (Lazarus).</p></div>
+      <div class="card"><span class="y">Moreno-Altamirano · 2007</span><h5>Un trayecto con el padecer en el centro</h5><p>Desde la socioantropología, habla de trayecto <b>salud-padecimiento-enfermedad-atención</b>: el padecer revela cómo cada sistema cultural organiza el proceso. Distingue <b>disease</b> (lo biológico), <b>illness</b> (el padecimiento vivido) y <b>sickness</b> (el reconocimiento social, que atribuye a Parsons). Conclusión: la salud excede la mirada biomédica.</p></div>
     </div>
 
     <div class="tablewrap" style="margin-top:18px"><table class="mapa">
@@ -11718,23 +11997,32 @@ footer p{max-width:720px;margin:.6em auto}
         <tr><td class="n">En el centro</td><td>La enfermedad.</td><td>La enfermedad.</td><td>Cuidados humanitarios.</td></tr>
       </tbody>
     </table></div>
-
+    
     <div class="rgrid" style="margin-top:18px">
       <div class="card"><span class="y">Cortés</span><h5>Doble demanda</h5><p>El paciente pide <b>curar la enfermedad</b> y <b>resignificar el padecimiento</b>. La relación es asimétrica y nace de que «hay otro que puede ayudar».</p></div>
-      <div class="card"><span class="y">Ser paciente</span><h5>Identidad y control social</h5><p>Paciente viene de <i>pati</i>, padecer. Ser paciente expresa la medicalización y una pauta de control social; el tratamiento y la hospitalización redefinen la identidad (Becker). Las variables psicológicas modulan la susceptibilidad a enfermar (Morales Calatayud). La red social estable protege.</p></div>
-      <div class="card"><span class="y">Bioética</span><h5>Cuatro principios y una tensión</h5><p>Beauchamp y Childress (1979): <b>no maleficencia</b>, <b>beneficencia</b>, <b>autonomía</b> (decisión libre e informada) y <b>justicia</b>. En la relación con perspectiva de derechos: usuario-autonomía, equipo-beneficencia y no maleficencia, sociedad-justicia. Cuando la lógica del lucro atraviesa la relación, se produce un «quiebre ético»: se atiende «como si».</p></div>
+      <div class="card"><span class="y">Becker · 2009 · Morales Calatayud · 1997</span><h5>Ser paciente: identidad y control social</h5><p>Paciente viene de <i>pati</i>, padecer. Ser paciente expresa la medicalización y una pauta de control social; el tratamiento y la hospitalización redefinen la identidad (Becker). Las variables psicológicas modulan la susceptibilidad a enfermar (Morales Calatayud). La red social estable protege.</p></div>
+      <div class="card"><span class="y">Beauchamp y Childress · 1979</span><h5>Bioética: cuatro principios y una tensión</h5><p><b>No maleficencia</b>, <b>beneficencia</b>, <b>autonomía</b> (decisión libre e informada) y <b>justicia</b>. En la relación con perspectiva de derechos: usuario-autonomía, equipo-beneficencia y no maleficencia, sociedad-justicia. Cuando la lógica del lucro atraviesa la relación, se produce un «quiebre ético»: se atiende «como si».</p></div>
       <div class="card"><span class="y">Habilidades</span><h5>Lo que debe desplegar el profesional</h5><p>Comunicación verbal y no verbal, empatía, escucha activa, distancia óptima, rapport. Con usuarios informados y pacientes expertos el vínculo cambia.</p></div>
     </div>
 
-    <div class="call warn"><span class="lab">Trampas</span>En el rol de enfermo de Parsons el enfermo <b>no</b> es culpable de su enfermedad, pero sí está obligado a buscar ayuda y querer curarse. Rodríguez Silva suma un quinto principio, el <b>respeto</b>, a los cuatro de Beauchamp y Childress. La participación mutua no elimina la asimetría técnica: cambia el lugar del paciente en las decisiones. Bloques largos: <a href="#b9-1">9.1</a> a <a href="#b9-5">9.5</a>.</div>
+    <div class="call nota"><span class="lab">Nota · clase y bloques</span>La bibliografía de la clase fecha el libro de Tizón García en 1988; aquí va <b>s/f</b> porque también se lo cita como de 1998. La clase da «Cortés, 1997» para la doble demanda; el bloque no le pone año porque el material cita también un Cortés de 2013. La definición de padecimiento figura en la clase como «Arganis Juárez, 2001» y en el material de la unidad como «Arganis Suárez, 2011»: por eso va sin año.</div>
+
+    <div class="call warn"><span class="lab">Trampas</span>En el rol de enfermo de Parsons el enfermo <b>no</b> es culpable de su enfermedad, pero sí está obligado a buscar ayuda y querer curarse. Rodríguez Silva suma un quinto principio, el <b>respeto</b>, a los cuatro de Beauchamp y Childress. La participación mutua no elimina la asimetría técnica: cambia el lugar del paciente en las decisiones. Interconsulta (paciente) ≠ enlace (contexto). Morales Calatayud: <b>1997</b> en esta unidad, 2009 en la 10. Bloques largos: <a href="#b9-1">9.1</a> a <a href="#b9-5">9.5</a>.</div>
 
     <div class="desarrollo">
-      <h4>Pregunta probable</h4>
+      <h4>Preguntas probables</h4>
       <details class="preg dev"><summary><span class="n">1</span>Analice la relación asistencial desde una perspectiva de derechos. ¿Qué modelo de relación es más coherente con ella?</summary>
         <div class="ans">
           <p>La relación asistencial es una relación interpersonal especial: asimétrica, porque nace de que hay otro que puede ayudar, y atravesada por la doble demanda del paciente (Cortés): curar la enfermedad y resignificar el padecimiento. En ella se ponen en juego fantasías, temores, explicaciones de la enfermedad, la cultura y la posición social de ambos.</p>
           <p>Una perspectiva de derechos reconoce al usuario como sujeto de derecho (Ley 18.335: información, consentimiento, derecho a negarse) y ordena la bioética en tres polos: autonomía del usuario, beneficencia y no maleficencia del equipo, justicia de la sociedad. El modelo activo-pasivo de Rodríguez Silva, paternalista y centrado en la enfermedad, choca con ella. La <b>participación mutua</b>, donde el paciente es protagonista, comprende su enfermedad y decide con el profesional integrando saberes, es la más coherente, aunque el activo-pasivo pueda ser necesario en situaciones extremas (coma, urgencia). La tensión de fondo es la lógica del lucro, que puede vaciar la relación de su sentido.</p>
           <p class="clave">Evalúa: articular vínculo, bioética y derechos. Error típico: describir los tres modelos sin tomar posición.</p>
+        </div>
+      </details>
+      <details class="preg dev"><summary><span class="n">2</span>¿Por qué Moreno-Altamirano habla de un trayecto salud-padecimiento-enfermedad-atención? Explique disease, illness y sickness y relaciónelos con la conducta de enfermedad de Mechanic.</summary>
+        <div class="ans">
+          <p>Para <b>Moreno-Altamirano</b> (2007) el padecer es parte fundamental del proceso: entre estar sano y ser atendido hay una experiencia de sentir e interpretar síntomas que cada cultura organiza. Distingue tres dimensiones del mismo trayecto: <b>disease</b>, la enfermedad como acontecimiento biológico; <b>illness</b>, el padecimiento tal como lo vive la persona y su red; y <b>sickness</b>, el malestar como componente social del complejo enfermedad-padecimiento, que atribuye a Parsons. Por eso la salud excede la mirada biomédica.</p>
+          <p>La <b>conducta de enfermedad</b> de Mechanic (1962), en el capítulo 7 de Nieto-Munuera y cols. (2004), explica el paso del illness a la consulta: dos personas con los mismos síntomas pueden responder de modo totalmente distinto, según cómo perciben y evalúan sus síntomas y según factores sociales y personales. Esos autores traducen illness como «experiencia de enfermedad»; Moreno-Altamirano, como «padecimiento». Es en el illness y en esa conducta donde trabaja la psicología.</p>
+          <p class="clave">Evalúa: definir las tres dimensiones con su autor y articular padecimiento y conducta de enfermedad. Error típico: tratar padecimiento y enfermedad diagnosticada como sinónimos, o atribuir sickness a la OMS.</p>
         </div>
       </details>
     </div>
@@ -11746,12 +12034,33 @@ footer p{max-width:720px;margin:.6em auto}
   <div class="wrap">
     <div class="eyebrow">Estudio rápido · Unidad 10</div>
     <h3>Intervenir en salud no es sólo hacer psicoterapia</h3>
+    <p class="narrow" style="padding:0;margin-left:0">¿Qué hace un psicólogo en una policlínica o en un hospital? Cruza los niveles de atención y de prevención (unidad 6) con lo psicológico del enfermar (unidad 9), en el marco del SNIS. Ojo: los dos textos de <b>Morales Calatayud</b> (atención primaria y hospitales) son de <b>2009</b>: no confundirlos con la cita de 1997 (unidades 1 y 9) ni con el balance de 2012 (unidad 1).</p>
 
-    <div class="rgrid">
+    <h4 class="eyebrow" style="margin-top:22px;color:var(--uc)">Lo que se viene: autor → idea principal</h4>
+    <div class="tablewrap" style="margin-top:8px"><table class="mapa rap">
+      <thead><tr><th>Autor (año)</th><th>Idea principal</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Montero</td><td><b>Intervenir</b>: acción de un tercero sobre una situación para producir cambios.</td><td>clase</td></tr>
+        <tr><td class="n">Martín Alfonso (2003)</td><td>Variables en cada <b>tramo</b>: estilo de vida, búsqueda de ayuda, adherencia, desenlace.</td><td><a href="#b10-1">10.1</a></td></tr>
+        <tr><td class="n">Fernandes Alves et al. (2009)</td><td>Promover y prevenir son tareas <b>propias</b> del psicólogo.</td><td><a href="#b10-2">10.2</a></td></tr>
+        <tr><td class="n">Buitrago Ramírez et al. (s/f)</td><td>La APS es el ámbito <b>idóneo</b> para prevenir trastornos de salud mental.</td><td><a href="#b10-3">10.3</a></td></tr>
+        <tr><td class="n">Morales Calatayud (2009)</td><td>En la <b>atención primaria</b>: riesgo psicosocial en tres planos.</td><td><a href="#b10-4">10.4</a></td></tr>
+        <tr><td class="n">Morales Calatayud (2009)</td><td>En el <b>hospital</b>: un servicio de psicología propio, con cuatro objetivos.</td><td><a href="#b10-5">10.5</a></td></tr>
+        <tr><td class="n">Saforcada</td><td>El <b>blanco al revés</b>: apuntar a la base, no sólo a los casos graves.</td><td>clase · <a href="#b10-7">10.7</a></td></tr>
+        <tr><td class="n">Grau y Flórez (2005)</td><td>Cuatro <b>estrategias</b> de actuación en psicología de la salud.</td><td>clase</td></tr>
+        <tr><td class="n">Giménez y Suárez (2017)</td><td><b>Hospital de Clínicas</b>: psicología legitimada, con cargos poco definidos y bajas dedicaciones.</td><td><a href="#b10-6">10.6</a></td></tr>
+        <tr><td class="n">Protesoni (s/f)</td><td><b>Psicooncología</b>: acompañar todo el trayecto de la paciente.</td><td><a href="#b10-6">10.6</a></td></tr>
+        <tr><td class="n">Perea Negreira (s/f)</td><td>Primer nivel: se <b>debe</b>, se <b>puede</b>, se <b>pide</b>.</td><td><a href="#b10-7">10.7</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rgrid" style="margin-top:18px">
       <div class="card"><span class="y">El contexto</span><h5>Qué cambio de modelo pide la reforma</h5><p>De lo monodisciplinar a lo interdisciplinario; de lo biologicista a lo integral; de lo sectorial a lo intersectorial; de la fragmentación a la complementación; de lo curativo a lo preventivo; del hospital al primer nivel; de la «deriva» a la continuidad asistencial.</p></div>
-      <div class="card"><span class="y">Intervenir</span><h5>«Venir entre»</h5><p>El acto de un tercero sobre una situación previa. Puede vivirse como intrusión o como interacción, como autoridad que habilita o como autoritarismo; bien planteada, facilita la participación. Permite influir en un proceso y transformarlo.</p></div>
+      <div class="card"><span class="y">Montero</span><h5>Intervenir: «venir entre»</h5><p>El acto de un tercero sobre una situación previa, con la finalidad de producir cambios. Puede vivirse como intrusión o como interacción, como autoridad que habilita o como autoritarismo; bien planteada, facilita la participación. Permite influir en un proceso y transformarlo.</p></div>
       <div class="card"><span class="y">¿Cuándo es psicológica?</span><h5>Tres criterios</h5><p>Por sus <b>objetivos</b> (cambios subjetivos o intersubjetivos), por su <b>marco conceptual y metodológico</b> (de la psicología) y por su <b>objeto</b> (variables psicológicas).</p></div>
       <div class="card"><span class="y">¿Sobre quién?</span><h5>Tres destinatarios</h5><p><b>Usuario y familia</b>: lo subjetivo del proceso salud-enfermedad-atención, en todos los niveles. <b>Equipos de salud</b>: vínculos más operativos, implicación, ansiedades, autocuidado. <b>Institución</b>: ayudar a metabolizar las ansiedades de usuarios y actores.</p></div>
+      <div class="card"><span class="y">Martín Alfonso · 2003</span><h5>Un mapa por tramos</h5><p>Qué variables intervienen en cada tramo: <b>estilo de vida</b> (modelo de creencias de salud de Rosenstock), <b>búsqueda de ayuda</b> (atribuciones, estigmas, representaciones sociales), <b>adherencia</b> (cuatro grupos de factores) y <b>desenlace</b> (cronicidad, muerte).</p></div>
+      <div class="card"><span class="y">Fernandes Alves et al. · 2009</span><h5>Prevenir también es tarea del psicólogo</h5><p>La prevención es la actividad psicológica <b>menos desarrollada</b>, porque la psicología nació clínica. Intervención primaria (baja la incidencia), secundaria (prevalencia; clínica y <b>adherencia</b>) y terciaria (secuelas; paliativos, cuidado de cuidadores).</p></div>
     </div>
 
     <div class="tablewrap" style="margin-top:18px"><table class="mapa">
@@ -11765,15 +12074,30 @@ footer p{max-width:720px;margin:.6em auto}
     <p class="narrow" style="padding:0;margin-left:0;font-size:16px;margin-top:10px"><b>La idea que más se pregunta</b>: niveles de atención y niveles de prevención <b>no son sinónimos</b>. En cada nivel de atención se pueden hacer acciones de los tres niveles de prevención. El nivel de prevención lo define la <b>finalidad</b> de la acción, no el lugar donde se hace. Los niveles de atención están definidos en la Ley 18.211 (arts. 36, 37 y 38).</p>
 
     <div class="rgrid" style="margin-top:18px">
+      <div class="card"><span class="y">Buitrago Ramírez et al. · s/f</span><h5>Por qué prevenir en la APS</h5><p>Guía española. La APS es idónea: es donde contacta más gente, quienes sufren consultan una y otra vez y lo no detectado evoluciona peor. Lo psicológico es un <b>componente tecnológico</b>, no un adorno.</p></div>
+      <div class="card"><span class="y">Morales Calatayud · 2009</span><h5>Atención primaria y hospitales</h5><p>En la <b>APS</b> aporta también fuera de la consulta (programas, formación, satisfacción de usuarios) y trabaja el <b>riesgo psicosocial</b> en tres planos: macrosocial, micromedio, individual. En el <b>hospital</b> pide un servicio de psicología propio, no dependiente de otra especialidad, con cuatro objetivos: asistencia, docencia, investigación y acción institucional.</p></div>
       <div class="card"><span class="y">Primer nivel</span><h5>Qué hace el psicólogo</h5><p>Programas de promoción; diagnósticos sociocomunitarios; prevención de problemas frecuentes; asesoramiento; orientación, entrevistas y visitas domiciliarias; derivación responsable; grupos de apoyo mutuo; redes locales; formación de agentes comunitarios; humanización de servicios; coordinación intersectorial; trabajo en equipo.</p></div>
       <div class="card"><span class="y">Segundo y tercer nivel</span><h5>Qué hace el psicólogo</h5><p><b>Segundo</b>: psicodiagnóstico, atención en salud mental, psicoterapias, trastornos ligados a enfermedades somáticas, adherencia, derivación. <b>Tercero</b>: padecimientos severos y persistentes, seguimiento de pacientes quirúrgicos u oncológicos, apoyo a familias, psicoprofilaxis quirúrgica, cuidado de cuidadores, cuidados paliativos.</p></div>
       <div class="card"><span class="y">Saforcada</span><h5>El blanco al revés</h5><p>En lugar de apuntar al centro (los pocos casos graves), apuntar a la base: la mucha gente sana o con problemas leves, a menudo premórbidos. Intervenir ahí evita que se agraven y reduce cuántos enferman (ver el triángulo en <a href="#b10-7">10.7</a>).</p></div>
       <div class="card"><span class="y">Grau y Flórez · 2005</span><h5>Cuatro estrategias</h5><p>1) Promoción e incremento de la salud. 2) Prevención (variables de riesgo, hábitos, detección precoz, recaídas). 3) Evaluación, tratamiento y rehabilitación de trastornos específicos. 4) Análisis y mejora del sistema y los servicios (adherencia, preparación para intervenciones, comunicación, clima laboral, gestión).</p></div>
       <div class="card"><span class="y">Las dificultades</span><h5>Lo que arrastra la tradición clínica</h5><p>Cuesta incorporar lo social; se trasladan las herramientas del consultorio privado al sector salud; cuesta trabajar con poblaciones vulnerables; actitud pasiva, en espera de la demanda; cuesta formar equipos y reconocer otros saberes.</p></div>
-      <div class="card"><span class="y">Uruguay</span><h5>Lo que muestran las investigaciones</h5><p>Perea Negreira: en el primer nivel hay un desajuste entre lo que se <b>debe</b> hacer (el modelo), lo que se <b>puede</b> (las condiciones) y lo que se <b>pide</b> (la institución). Giménez y Suárez: en el Hospital de Clínicas hay legitimación de la psicología pero pocos cargos y predominio de lo clínico individual.</p></div>
+      <div class="card"><span class="y">Giménez y Suárez · 2017 · Protesoni · Perea Negreira</span><h5>Lo que muestran las investigaciones uruguayas</h5><p>Perea Negreira: en el primer nivel hay un desajuste entre lo que se <b>debe</b> hacer (el modelo), lo que se <b>puede</b> (las condiciones) y lo que se <b>pide</b> (la institución). Giménez y Suárez: en el Hospital de Clínicas hay legitimación de la psicología pero cargos poco definidos, bajas dedicaciones y predominio de lo clínico individual. Protesoni: en psicooncología el psicólogo acompaña desde la entrevista médica hasta el postoperatorio.</p></div>
     </div>
 
+    <div class="call nota"><span class="lab">Nota · clase y bloques</span>Montero figura como 2002 en el encabezado de la unidad y como 2012 en la bibliografía de la clase: va sin año.</div>
+
     <div class="call warn"><span class="lab">Trampas</span>No todo lo que se hace en el primer nivel es prevención primaria, ni todo lo del tercer nivel es terciaria. En el cuadro de la clase la psicoprofilaxis de trasplante figura como prevención secundaria, aunque se haga en el tercer nivel. La intervención psicológica no se define por el lugar ni por la técnica, sino por objetivos, marco y objeto. Bloques largos: <a href="#b10-1">10.1</a> a <a href="#b10-7">10.7</a>.</div>
+
+    <div class="desarrollo">
+      <h4>Pregunta probable</h4>
+      <details class="preg dev"><summary><span class="n">1</span>¿Por qué la prevención es la tarea menos desarrollada de los psicólogos en salud, y qué arrastra con ella a la promoción? Fundamente con Fernandes Alves y colaboradores y con lo que encuentra Perea Negreira en el primer nivel uruguayo.</summary>
+        <div class="ans">
+          <p>Para <b>Fernandes Alves y colaboradores</b> (2009) la prevención es la actividad psicológica menos desarrollada y conocida porque la psicología <b>nació clínica</b> y su carácter curativo desborda al preventivo. Pero son tareas propias: la intervención primaria exige un perfil que sume lo comunitario, lo social, la epidemiología y las políticas públicas.</p>
+          <p><b>Perea Negreira</b> lo muestra en el primer nivel después de la reforma del SNIS. Los psicólogos viven un desajuste entre lo que creen que <b>deben</b> hacer (promoción, trabajo comunitario), lo que <b>pueden</b> y lo que se les <b>pide</b> (atención individual). La atención individual aparece como una «elección forzada» y la promoción queda subsumida por lo urgente. La causa es la persistencia del modelo clínico en la formación y del modelo médico hegemónico en la institución: un problema de formación y de organización, no sólo de voluntad.</p>
+          <p class="clave">Evalúa: explicar el porqué y mostrarlo en el primer nivel. Error típico: definir la prevención sin explicar por qué no se hace.</p>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -12574,14 +12898,7 @@ footer p{max-width:720px;margin:.6em auto}
   }
   var bar = document.getElementById("progress"), ticking = false;
   window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  /* --vh (puesto en <head>) congela la altura de pantalla: sólo se recalcula si cambia el ancho (rotación).
-     Si siguiera a innerHeight, la barra del navegador del iPad/iPhone al ocultarse o aparecer cambiaría
-     el alto de los ~490 pasos y todo lo de abajo se correría miles de px (la página "salta" de sección). */
-  var vhW = window.innerWidth;
-  window.addEventListener("resize", function(){
-    if (window.innerWidth !== vhW){ vhW = window.innerWidth; root.style.setProperty("--vh", window.innerHeight / 100 + "px"); }
-    update();
-  });
+  window.addEventListener("resize", update);
   update();
 
   /* ---------- aparición suave ---------- */
